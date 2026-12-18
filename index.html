@@ -3,10 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pinkcup Club</title>
+  <title>Pinkcap Club</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #1b1220; color: #f4e9f1;
+           min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card { background: #2a1b33; padding: 32px; border-radius: 16px; width: 100%; max-width: 380px; }
+    h1 { margin: 0 0 4px; color: #ff7ac6; }
+    p.sub { margin: 0 0 20px; opacity: .75; }
+    input { width: 100%; padding: 12px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #4a3357;
+            background: #1b1220; color: inherit; font-size: 16px; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #ff7ac6; color: #1b1220;
+             font-weight: 700; font-size: 16px; cursor: pointer; margin-bottom: 8px; }
+    button.sec { background: transparent; color: #ff7ac6; border: 1px solid #ff7ac6; }
+    #msg { min-height: 22px; font-size: 14px; margin-top: 8px; }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-  <h1>Pinkcup Club</h1>
-  <p>Gestor de trading en construcción.</p>
+  <div class="card">
+    <h1>Pinkcap Club</h1>
+    <p class="sub">Tu gestor de trading</p>
+
+    <div id="auth">
+      <input id="email" type="email" placeholder="Correo electrónico" autocomplete="email">
+      <input id="password" type="password" placeholder="Contraseña (mínimo 6 caracteres)" autocomplete="current-password">
+      <button id="btn-login">Iniciar sesión</button>
+      <button id="btn-signup" class="sec">Crear cuenta</button>
+    </div>
+
+    <div id="app" class="hidden">
+      <p>Sesión iniciada como <strong id="user-email"></strong></p>
+      <button id="btn-logout" class="sec">Cerrar sesión</button>
+    </div>
+
+    <div id="msg"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+  <script>
+    const SUPABASE_URL = "https://fyablpajeuujjwpwjbpp.supabase.co";
+    const SUPABASE_KEY = "PEGA_AQUI_TU_CLAVE_PUBLICABLE";
+
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = (id) => document.getElementById(id);
+    const say = (t) => { $("msg").textContent = t; };
+
+    function render(session) {
+      const logged = !!session;
+      $("auth").classList.toggle("hidden", logged);
+      $("app").classList.toggle("hidden", !logged);
+      if (logged) $("user-email").textContent = session.user.email;
+    }
+
+    $("btn-signup").onclick = async () => {
+      say("Creando cuenta...");
+      const { error } = await db.auth.signUp({
+        email: $("email").value.trim(),
+        password: $("password").value,
+        options: { emailRedirectTo: window.location.origin }
+      });
+      say(error ? "Error: " + error.message : "Cuenta creada. Revisa tu correo para confirmarla.");
+    };
+
+    $("btn-login").onclick = async () => {
+      say("Entrando...");
+      const { error } = await db.auth.signInWithPassword({
+        email: $("email").value.trim(),
+        password: $("password").value
+      });
+      say(error ? "Error: " + error.message : "");
+    };
+
+    $("btn-logout").onclick = async () => { await db.auth.signOut(); };
+
+    db.auth.onAuthStateChange((_event, session) => render(session));
+    db.auth.getSession().then(({ data }) => render(data.session));
+  </script>
 </body>
 </html>
