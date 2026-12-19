@@ -86,6 +86,10 @@ select{width:100%;padding:12px;margin-bottom:6px;border-radius:8px;border:1px so
 .st div{background:var(--surf);border-radius:10px;padding:10px 12px}
 .st b{display:block;font:600 20px var(--disp)}
 .st span{font-size:12px;color:var(--gray)}
+.reg{display:none}
+dialog.r .reg{display:block}
+dialog.r .reg.two{display:grid}
+dialog{max-height:92vh;overflow:auto}
 #app{display:none;padding:48px 0 80px}
 body.pv #app{display:block}
 body.pv #home{display:none}
@@ -190,7 +194,7 @@ body.pv #home{display:none}
 
 <main id="app"><div class="w pn">
   <div class="row" style="justify-content:space-between;align-items:center"><p>Hola, <strong id="p-who"></strong></p><button class="b sec sm" id="btn-out" type="button">Salir</button></div>
-  <div class="tabs"><button type="button" data-t="t-checkin" class="on">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-rules">Reglas y setups</button><button type="button" data-t="t-prof">Perfil</button></div>
+  <div class="tabs"><button type="button" data-t="t-checkin" class="on">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-acc">Cuentas</button><button type="button" data-t="t-rules">Reglas y setups</button><button type="button" data-t="t-prof">Perfil</button></div>
   <div class="tp" id="t-checkin"><h2>Check-in</h2>
   <small>Antes de operar anota cómo llegas. Al cerrar, cómo te fue con tu plan.</small>
   <div class="two"><div><label for="c-kind">Momento</label><select id="c-kind"><option value="antes">Antes de operar</option><option value="despues">Después de operar</option></select></div>
@@ -207,15 +211,16 @@ body.pv #home{display:none}
   <ul id="c-list"></ul></div>
   <div class="tp" id="t-bit" style="display:none"><h2>Bitácora</h2>
   <small>Registra cada operación. Los campos opcionales alimentan tus estadísticas emocionales.</small>
-  <label for="b-filter">Ver</label><select id="b-filter"><option value="">Todas las operaciones</option><option value="real">Real</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select>
+  <label for="b-filter">Ver</label><select id="b-filter"><option value="">Todas las operaciones</option><option value="propio">Capital propio</option><option value="evaluacion">Evaluación</option><option value="fondeada">Fondeada</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select>
   <div class="st" id="stats"></div>
-  <details style="max-width:none;border-top:0;padding:10px 0"><summary>Importar desde NinjaTrader (CSV)</summary>
-  <small style="margin-top:8px">En Trade Performance, abre la pestaña Trades y exporta el CSV. Las operaciones repetidas se omiten.</small>
-  <div class="two"><div><label for="i-src">Origen</label><select id="i-src"><option value="real">Real</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div>
+  <details style="max-width:none;border-top:0;padding:10px 0"><summary>Subir operaciones desde NinjaTrader (CSV)</summary>
+  <small style="margin-top:8px">En Trade Performance, abre la pestaña Trades y exporta el CSV. Si subes el mismo archivo otra vez, no se duplica.</small>
+  <div class="two"><div><label for="i-src">Tipo de cuenta</label><select id="i-src"><option value="propio">Capital propio</option><option value="evaluacion">Evaluación</option><option value="fondeada">Fondeada</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div>
   <div><label for="i-file">Archivo CSV</label><input id="i-file" type="file" accept=".csv,text/csv"></div></div>
-  <button class="b sec" id="btn-import" type="button">Importar operaciones</button></details>
+  <button class="b sec" id="btn-import" type="button">Subir operaciones</button></details>
+  <label for="b-acc">Cuenta (opcional)</label><select id="b-acc"></select>
   <div class="two"><div><label for="b-date">Fecha y hora</label><input id="b-date" type="datetime-local"></div>
-  <div><label for="b-src">Origen</label><select id="b-src"><option value="real">Real</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div></div>
+  <div><label for="b-src">Origen</label><select id="b-src"><option value="propio">Capital propio</option><option value="evaluacion">Evaluación</option><option value="fondeada">Fondeada</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div></div>
   <div class="two"><div><label for="b-inst">Instrumento</label><input id="b-inst" type="text" placeholder="Ej: NQ"></div>
   <div><label for="b-side">Dirección</label><select id="b-side"><option value="compra">Compra</option><option value="venta">Venta</option></select></div></div>
   <div class="two"><div><label for="b-pnl">Resultado en $ (negativo si perdiste)</label><input id="b-pnl" type="number" step="any" placeholder="Ej: -50"></div>
@@ -227,6 +232,17 @@ body.pv #home{display:none}
   <label for="b-note">Nota (opcional)</label><input id="b-note" type="text" maxlength="200">
   <button class="b" id="btn-trade" type="button">Guardar operación</button>
   <small style="margin-top:14px">Últimas operaciones</small><ul id="b-list"></ul></div>
+  <div class="tp" id="t-acc" style="display:none"><h2>Cuentas</h2>
+  <small>Tus cuentas de trading y sus reglas. Al subir un CSV, la cuenta se crea sola con su número.</small>
+  <ul id="a-list"></ul>
+  <h2 style="font-size:18px">Nueva cuenta</h2>
+  <div class="two"><div><label for="a-name">Nombre</label><input id="a-name" type="text" placeholder="Ej: LucidFlex 25K"></div><div><label for="a-kind">Tipo</label><select id="a-kind"></select></div></div>
+  <div class="two"><div><label for="a-firm">Firma (opcional)</label><input id="a-firm" type="text" placeholder="Ej: Lucid Trading"></div><div><label for="a-ref">Número en NinjaTrader</label><input id="a-ref" type="text"></div></div>
+  <div class="two"><div><label for="a-size">Tamaño en $</label><input id="a-size" type="number" min="0" step="any" placeholder="25000"></div><div><label for="a-ddt">Tipo de drawdown</label><select id="a-ddt"><option value="eod">Al cierre del día (EOD)</option><option value="trailing">Trailing</option><option value="estatico">Estático</option></select></div></div>
+  <div class="two"><div><label for="a-dd">Drawdown máximo en $</label><input id="a-dd" type="number" min="0" step="any"></div><div><label for="a-dll">Pérdida máxima diaria en $</label><input id="a-dll" type="number" min="0" step="any"></div></div>
+  <div class="two"><div><label for="a-target">Objetivo de ganancia en $</label><input id="a-target" type="number" min="0" step="any"></div><div><label for="a-mind">Ganancia mínima diaria en $</label><input id="a-mind" type="number" min="0" step="any"></div></div>
+  <label for="a-mdays">Días mínimos con esa ganancia</label><input id="a-mdays" type="number" min="0" step="1">
+  <button class="b" id="btn-acc" type="button">Guardar cuenta</button></div>
   <div class="tp" id="t-rules" style="display:none">
   <h2>Mis reglas</h2>
   <small>Déjalo vacío si no quieres usar ese límite. Montos en dólares.</small>
@@ -255,11 +271,14 @@ body.pv #home{display:none}
   <button class="x" id="dlg-x" type="button" aria-label="Cerrar">×</button>
   <h2 id="dlg-t">Entra a pinkcap</h2>
   <p class="sub">Tu cuenta es gratis y opcional.</p>
-  <label for="username">Nombre de usuario (solo para crear cuenta)</label><input id="username" type="text" maxlength="20" autocomplete="username" placeholder="Ej: danimezaj">
+  <div class="reg"><label for="username">Nombre de usuario</label><input id="username" type="text" maxlength="20" autocomplete="username" placeholder="Ej: danimezaj"></div>
   <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email">
+  <div class="reg two"><div><label for="country">País</label><select id="country"></select></div><div><label for="whats">WhatsApp (opcional)</label><input id="whats" type="tel" placeholder="+57 300 000 0000"></div></div>
   <label for="password">Contraseña (mínimo 6 caracteres)</label><input id="password" type="password" autocomplete="current-password">
-  <button class="b" id="btn-login" type="button">Iniciar sesión</button>
-  <button class="b sec" id="btn-signup" type="button">Crear cuenta</button>
+  <div class="reg"><label for="password2">Repite la contraseña</label><input id="password2" type="password" autocomplete="new-password">
+  <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input id="consent" type="checkbox" style="width:auto;margin:3px 0 0">Acepto los términos y el tratamiento de mis datos personales.</label></div>
+  <button class="b" id="btn-main" type="button">Iniciar sesión</button>
+  <button class="b sec" id="btn-switch" type="button">Crear cuenta</button>
   <div class="msg" id="msg" role="status"></div>
 </dialog>
 
@@ -269,9 +288,10 @@ const db=window.supabase.createClient("https://fyablpajeuujjwpwjbpp.supabase.co"
 const $=id=>document.getElementById(id),dlg=$("dlg");
 let user=null;
 const say=(t,id="msg")=>{$(id).textContent=t};
-const open=()=>{say("");dlg.showModal();$("email").focus()};
+const open=()=>{say("");dlg.showModal();$(reg?"username":"email").focus()};
 const view=v=>{document.body.classList.toggle("pv",v==="panel");if(v==="panel")window.scrollTo(0,0)};
-["btn-enter","btn-start","btn-end"].forEach(i=>$(i).onclick=()=>user?view("panel"):open());
+$("btn-enter").onclick=$("btn-end").onclick=()=>user?view("panel"):(mode(false),open());
+$("btn-start").onclick=()=>user?view("panel"):(mode(true),open());
 $("btn-out").onclick=()=>db.auth.signOut();
 document.querySelectorAll("#links a,.lock").forEach(a=>a.addEventListener("click",()=>view("home")));
 $("dlg-x").onclick=()=>dlg.close();
@@ -291,7 +311,7 @@ async function render(s){
   if(!s){PROFILE=null;view("home");$("btn-enter").textContent="Entrar";$("btn-start").textContent="Crear cuenta gratis";return}
   dlg.close();$("user-email").textContent=user.email;
   await loadProfile();
-  loadRules();loadSetups();loadCheckins();loadTrades();
+  loadRules();loadSetups();loadCheckins();loadAccs();loadTrades();
 }
 const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
 const show=(id,v)=>{$(id).value=v??""};
@@ -380,7 +400,7 @@ function renderTrades(){
   const ul=$("b-list");ul.innerHTML="";
   a.slice(-10).reverse().forEach(t=>{
     const li=document.createElement("li"),sp=document.createElement("span"),x=document.createElement("button");
-    sp.textContent=new Date(t.traded_at).toLocaleDateString("es-CO",{day:"2-digit",month:"short"})+" · "+t.source+" · "+(t.instrument||"")+" · "+(t.pnl>=0?"+":"")+t.pnl;
+    sp.textContent=new Date(t.trading_day+"T12:00").toLocaleDateString("es-CO",{day:"2-digit",month:"short"})+" · "+t.source+" · "+(t.instrument||"")+" · "+(t.pnl>=0?"+":"")+t.pnl;
     sp.style.color=t.pnl>=0?"var(--gain)":"var(--loss)";
     x.className="b sec sm";x.type="button";x.textContent="Borrar";
     x.onclick=async()=>{await db.from("trades").delete().eq("id",t.id);loadTrades()};
@@ -394,7 +414,7 @@ async function loadTrades(){
 $("b-filter").onchange=renderTrades;
 $("btn-trade").onclick=async()=>{
   if($("b-pnl").value==="")return say("Escribe el resultado de la operación.","msg-app");
-  const row={traded_at:new Date($("b-date").value||Date.now()).toISOString(),source:$("b-src").value,session:$("b-sess").value,instrument:$("b-inst").value.trim()||null,side:$("b-side").value,pnl:+$("b-pnl").value,risk:$("b-risk").value===""?null:+$("b-risk").value,setup:$("b-setup").value||null,followed_plan:$("b-plan").value||null,emotion:$("b-emo").value||null,note:$("b-note").value.trim()||null};
+  const row={traded_at:new Date($("b-date").value||Date.now()).toISOString(),source:(ACCS.find(a=>a.id===$("b-acc").value)||{kind:$("b-src").value}).kind,account_id:$("b-acc").value||null,session:$("b-sess").value,instrument:$("b-inst").value.trim()||null,side:$("b-side").value,pnl:+$("b-pnl").value,risk:$("b-risk").value===""?null:+$("b-risk").value,setup:$("b-setup").value||null,followed_plan:$("b-plan").value||null,emotion:$("b-emo").value||null,note:$("b-note").value.trim()||null};
   const{error}=await db.from("trades").insert(row);
   if(error)return say("Error: "+error.message,"msg-app");
   say("Operación guardada.","msg-app");$("b-pnl").value="";$("b-risk").value="";$("b-note").value="";$("b-date").value=nowLocal();loadTrades();
@@ -420,28 +440,63 @@ $("btn-import").onclick=async()=>{
   for(const l of lines.slice(1)){
     const c=l.split(dl),g=n=>(c[ix(n)]||"").trim(),d=dt(g("Entry time")),p=mny(g("Profit"));
     if(!d||p===null)continue;
-    rows.push({user_id:user.id,traded_at:d.toISOString(),source:$("i-src").value,session:d.getHours()<15?"manana":"noche",instrument:g("Instrument")||null,side:/short/i.test(g("Market pos."))?"venta":"compra",pnl:p,external_id:["Account","Instrument","Entry time","Exit time","Entry price","Exit price"].map(g).join("|")});
+    rows.push({user_id:user.id,traded_at:d.toISOString(),source:$("i-src").value,session:d.getHours()<15?"manana":"noche",instrument:g("Instrument")||null,side:/short/i.test(g("Market pos."))?"venta":"compra",pnl:p,_ref:g("Account"),external_id:["Account","Instrument","Entry time","Exit time","Entry price","Exit price"].map(g).join("|")});
   }
   if(!rows.length)return say("No encontré operaciones en el archivo.","msg-app");
-  say("Importando...","msg-app");
-  const{error}=await db.from("trades").upsert(rows,{onConflict:"user_id,external_id",ignoreDuplicates:true});
+  say("Subiendo...","msg-app");
+  const kind=$("i-src").value;
+  for(const ref of new Set(rows.map(r=>r._ref).filter(Boolean))){
+    if(!ACCS.some(a=>a.external_ref===ref)){const{error:e}=await db.from("accounts").insert({name:KIND[kind]+" "+ref.slice(-4),kind,external_ref:ref});if(e)return say("Error al crear la cuenta: "+e.message,"msg-app");await loadAccs()}
+  }
+  rows.forEach(r=>{const a=ACCS.find(x=>x.external_ref===r._ref);r.account_id=a?a.id:null;r.source=a?a.kind:kind;delete r._ref});
+  const{error}=await db.from("trades").upsert(rows,{onConflict:"user_id,external_id"});
   if(error)return say("Error: "+error.message,"msg-app");
-  say("Listo: "+rows.length+" operaciones leídas. Las ya registradas se omitieron.","msg-app");$("i-file").value="";loadTrades();
+  say("Listo: "+rows.length+" operaciones subidas. Si ya estaban, se actualizaron sin duplicarse.","msg-app");$("i-file").value="";loadTrades();
 };
-$("btn-signup").onclick=async()=>{
+const KIND={propio:"Capital propio",evaluacion:"Evaluación",fondeada:"Fondeada",backtesting:"Backtesting",bot:"Bot"};
+opts("a-kind",Object.entries(KIND));
+opts("country",["Colombia","México","Argentina","Chile","Perú","Ecuador","Venezuela","Bolivia","Uruguay","Paraguay","Panamá","Costa Rica","República Dominicana","España","Estados Unidos","Otro"].map(c=>[c,c]));
+let ACCS=[];
+async function loadAccs(){
+  const{data,error}=await db.from("accounts").select("*").order("created_at");
+  if(error)return say("No se pudieron cargar las cuentas: "+error.message,"msg-app");
+  ACCS=data;opts("b-acc",[["","Sin cuenta"],...data.map(a=>[a.id,a.name])]);
+  const ul=$("a-list");ul.innerHTML="";
+  data.forEach(a=>{const li=document.createElement("li"),sp=document.createElement("span"),x=document.createElement("button");
+    sp.textContent=a.name+" · "+KIND[a.kind]+(a.firm?" · "+a.firm:"");
+    x.className="b sec sm";x.type="button";x.textContent="Borrar";
+    x.onclick=async()=>{await db.from("accounts").delete().eq("id",a.id);loadAccs();loadTrades()};
+    li.append(sp,x);ul.appendChild(li)});
+}
+$("btn-acc").onclick=async()=>{
+  const name=$("a-name").value.trim();if(!name)return say("Escribe un nombre para la cuenta.","msg-app");
+  const{error}=await db.from("accounts").insert({name,kind:$("a-kind").value,firm:$("a-firm").value.trim()||null,external_ref:$("a-ref").value.trim()||null,size:num("a-size"),drawdown_type:$("a-ddt").value,max_drawdown:num("a-dd"),daily_loss_limit:num("a-dll"),profit_target:num("a-target"),daily_min_profit:num("a-mind"),min_profit_days:num("a-mdays")});
+  if(error)return say("Error: "+error.message,"msg-app");
+  say("Cuenta guardada.","msg-app");["a-name","a-firm","a-ref","a-size","a-dd","a-dll","a-target","a-mind","a-mdays"].forEach(i=>$(i).value="");loadAccs();
+};
+let reg=false;
+const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("dlg-t").textContent=r?"Crea tu cuenta":"Entra a pinkcap";$("btn-main").textContent=r?"Crear cuenta":"Iniciar sesión";$("btn-switch").textContent=r?"Ya tengo cuenta":"Crear cuenta";$("password").autocomplete=r?"new-password":"current-password";say("")};
+$("btn-switch").onclick=()=>mode(!reg);
+$("btn-main").onclick=()=>reg?signup():login();
+async function signup(){
+  const u=$("username").value.trim(),w=$("whats").value.replace(/[\s()-]/g,""),pw=$("password").value;
+  if(!UN.test(u))return say("Elige un usuario de 3 a 20 caracteres: letras, números o guion bajo.");
+  if(!$("email").value.trim())return say("Escribe tu correo.");
+  if(w&&!/^\+?\d{7,15}$/.test(w))return say("Revisa el número de WhatsApp.");
+  if(pw.length<6)return say("La contraseña debe tener al menos 6 caracteres.");
+  if(pw!==$("password2").value)return say("Las contraseñas no coinciden.");
+  if(!$("consent").checked)return say("Debes aceptar los términos y el tratamiento de datos.");
   say("Creando cuenta...");
-  const u=$("username").value.trim();
-  if(!UN.test(u))return say("Elige un nombre de usuario de 3 a 20 caracteres: letras, números o guion bajo.");
   const{data:libre}=await db.rpc("username_available",{u});
   if(libre===false)return say("Ese nombre de usuario ya está en uso. Prueba con otro.");
-  const{error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:location.origin,data:{username:u}}});
+  const{error}=await db.auth.signUp({email:$("email").value.trim(),password:pw,options:{emailRedirectTo:location.origin,data:{username:u,country:$("country").value,whatsapp:w||null}}});
   say(error?"Error: "+error.message:"Cuenta creada. Revisa tu correo para confirmarla.");
-};
-$("btn-login").onclick=async()=>{
+}
+async function login(){
   say("Entrando...");
   const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
   say(error?"Error: "+error.message:"");
-};
+}
 db.auth.onAuthStateChange((_e,s)=>render(s));
 db.auth.getSession().then(({data})=>render(data.session));
 </script>
