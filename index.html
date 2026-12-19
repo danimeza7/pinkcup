@@ -79,6 +79,13 @@ select{width:100%;padding:12px;margin-bottom:6px;border-radius:8px;border:1px so
 .res.ok{background:rgba(240,40,125,.16);display:block}
 .res.warn{background:rgba(77,163,255,.16);display:block}
 .res.stop{background:rgba(255,90,54,.16);display:block}
+.tabs{display:flex;gap:6px;margin:20px 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{background:none;border:0;color:var(--gray);padding:10px 12px;font:500 15px var(--sans);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--text);border-color:var(--pink)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0}
+.st div{background:var(--surf);border-radius:10px;padding:10px 12px}
+.st b{display:block;font:600 20px var(--disp)}
+.st span{font-size:12px;color:var(--gray)}
 #app{display:none;padding:48px 0 80px}
 body.in #app{display:block}
 body.in #home{display:none}
@@ -183,7 +190,8 @@ body.in #home{display:none}
 
 <main id="app"><div class="w pn">
   <p>Sesión iniciada como <strong id="user-email"></strong></p>
-  <h2>Check-in</h2>
+  <div class="tabs"><button type="button" data-t="t-checkin" class="on">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-rules">Reglas y setups</button></div>
+  <div class="tp" id="t-checkin"><h2>Check-in</h2>
   <small>Antes de operar anota cómo llegas. Al cerrar, cómo te fue con tu plan.</small>
   <div class="two"><div><label for="c-kind">Momento</label><select id="c-kind"><option value="antes">Antes de operar</option><option value="despues">Después de operar</option></select></div>
   <div><label for="c-sess">Sesión</label><select id="c-sess"><option value="manana">Mañana</option><option value="noche">Noche</option></select></div></div>
@@ -196,7 +204,25 @@ body.in #home{display:none}
   <label for="c-note">Nota (opcional)</label><input id="c-note" type="text" maxlength="200">
   <button class="b" id="btn-checkin" type="button">Guardar check-in</button>
   <div class="res" id="c-res" role="status"></div>
-  <ul id="c-list"></ul>
+  <ul id="c-list"></ul></div>
+  <div class="tp" id="t-bit" style="display:none"><h2>Bitácora</h2>
+  <small>Registra cada operación. Los campos opcionales alimentan tus estadísticas emocionales.</small>
+  <label for="b-filter">Ver</label><select id="b-filter"><option value="">Todas las operaciones</option><option value="real">Real</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select>
+  <div class="st" id="stats"></div>
+  <div class="two"><div><label for="b-date">Fecha y hora</label><input id="b-date" type="datetime-local"></div>
+  <div><label for="b-src">Origen</label><select id="b-src"><option value="real">Real</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div></div>
+  <div class="two"><div><label for="b-inst">Instrumento</label><input id="b-inst" type="text" placeholder="Ej: NQ"></div>
+  <div><label for="b-side">Dirección</label><select id="b-side"><option value="compra">Compra</option><option value="venta">Venta</option></select></div></div>
+  <div class="two"><div><label for="b-pnl">Resultado en $ (negativo si perdiste)</label><input id="b-pnl" type="number" step="any" placeholder="Ej: -50"></div>
+  <div><label for="b-risk">Riesgo en $ (opcional)</label><input id="b-risk" type="number" min="0" step="any" placeholder="Ej: 50"></div></div>
+  <div class="two"><div><label for="b-setup">Setup</label><select id="b-setup"></select></div>
+  <div><label for="b-sess">Sesión</label><select id="b-sess"><option value="manana">Mañana</option><option value="noche">Noche</option></select></div></div>
+  <div class="two"><div><label for="b-plan">¿Seguiste tu plan?</label><select id="b-plan"><option value="">Sin registrar</option><option value="si">Sí</option><option value="parcial">En parte</option><option value="no">No</option></select></div>
+  <div><label for="b-emo">Emoción en la operación</label><select id="b-emo"></select></div></div>
+  <label for="b-note">Nota (opcional)</label><input id="b-note" type="text" maxlength="200">
+  <button class="b" id="btn-trade" type="button">Guardar operación</button>
+  <small style="margin-top:14px">Últimas operaciones</small><ul id="b-list"></ul></div>
+  <div class="tp" id="t-rules" style="display:none">
   <h2>Mis reglas</h2>
   <small>Déjalo vacío si no quieres usar ese límite. Montos en dólares.</small>
   <label for="r-loss">Pérdida máxima por día</label><input id="r-loss" type="number" min="0" step="any" placeholder="Ej: 200">
@@ -209,7 +235,7 @@ body.in #home{display:none}
   <small>Las estrategias o patrones que sí operas.</small>
   <ul id="setups-list"></ul>
   <div class="row"><input id="setup-name" type="text" placeholder="Nombre del setup" aria-label="Nombre del setup"><button class="b" id="btn-add-setup" type="button">Agregar</button></div>
-  <div class="msg" id="msg-app" role="status"></div>
+  </div><div class="msg" id="msg-app" role="status"></div>
 </div></main>
 
 <footer><div class="w">pinkcap.club. Contenido educativo, sin asesoría financiera ni garantía de resultados.</div></footer>
@@ -241,7 +267,7 @@ function render(s){
   document.body.classList.toggle("in",!!s);
   $("btn-enter").textContent=s?"Salir":"Entrar";
   $("links").style.display=s?"none":"";
-  if(s){dlg.close();$("user-email").textContent=user.email;loadRules();loadSetups();loadCheckins();window.scrollTo(0,0)}
+  if(s){dlg.close();$("user-email").textContent=user.email;loadRules();loadSetups();loadCheckins();loadTrades();window.scrollTo(0,0)}
 }
 const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
 const show=(id,v)=>{$(id).value=v??""};
@@ -259,7 +285,7 @@ $("btn-save-rules").onclick=async()=>{
 async function loadSetups(){
   const{data,error}=await db.from("setups").select("*").order("created_at");
   if(error)return say("No se pudieron cargar los setups: "+error.message,"msg-app");
-  const ul=$("setups-list");ul.innerHTML="";
+  const ul=$("setups-list");ul.innerHTML="";setupSel(data);
   data.forEach(s=>{
     const li=document.createElement("li"),sp=document.createElement("span"),d=document.createElement("button");
     sp.textContent=s.name;d.className="b sec sm";d.type="button";d.textContent="Borrar";
@@ -303,6 +329,52 @@ async function loadCheckins(){
     b.style.color="var(--gray)";b.textContent=new Date(c.created_at).toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"});
     li.append(a,b);ul.appendChild(li)});
 }
+const opts=(id,a)=>{$(id).innerHTML="";a.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;$(id).appendChild(o)})};
+opts("b-emo",[["","Sin registrar"],...EMOS.map(e=>[e,e])]);
+const nowLocal=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+$("b-date").value=nowLocal();
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".tp").forEach(t=>t.style.display=t.id===b.dataset.t?"":"none");
+});
+function setupSel(d){opts("b-setup",[["","Sin setup"],...d.map(x=>[x.name,x.name])])}
+let TRADES=[];
+function calc(a){
+  const n=a.length;if(!n)return null;
+  const w=a.filter(t=>t.pnl>0),l=a.filter(t=>t.pnl<0);
+  const gp=w.reduce((x,t)=>x+t.pnl,0),gl=-l.reduce((x,t)=>x+t.pnl,0);
+  let c=0,pk=0,dd=0;a.forEach(t=>{c+=t.pnl;pk=Math.max(pk,c);dd=Math.max(dd,pk-c)});
+  const aw=w.length?gp/w.length:0,al=l.length?gl/l.length:0,r=a.filter(t=>t.risk>0);
+  return{n,wr:w.length/n*100,pf:gl?gp/gl:null,rr:al?aw/al:null,ex:(gp-gl)/n,er:r.length?r.reduce((x,t)=>x+t.pnl/t.risk,0)/r.length:null,dd};
+}
+const f2=v=>v==null?"—":v.toFixed(2);
+function renderTrades(){
+  const fl=$("b-filter").value,a=TRADES.filter(t=>!fl||t.source===fl),m=calc(a),st=$("stats");
+  st.innerHTML="";
+  const items=m?[["Operaciones",m.n],["Win rate",m.wr.toFixed(0)+"%"],["Factor de beneficio",f2(m.pf)],["R:R promedio",f2(m.rr)],["Expectativa",(m.ex>=0?"+":"")+"$"+f2(m.ex)+(m.er==null?"":" · "+f2(m.er)+"R")],["Drawdown máx.","$"+f2(m.dd)]]:[["Operaciones",0]];
+  items.forEach(([k,v])=>{const d=document.createElement("div"),b=document.createElement("b"),sp=document.createElement("span");b.textContent=v;sp.textContent=k;d.append(b,sp);st.appendChild(d)});
+  const ul=$("b-list");ul.innerHTML="";
+  a.slice(-10).reverse().forEach(t=>{
+    const li=document.createElement("li"),sp=document.createElement("span"),x=document.createElement("button");
+    sp.textContent=new Date(t.traded_at).toLocaleDateString("es-CO",{day:"2-digit",month:"short"})+" · "+t.source+" · "+(t.instrument||"")+" · "+(t.pnl>=0?"+":"")+t.pnl;
+    sp.style.color=t.pnl>=0?"var(--gain)":"var(--loss)";
+    x.className="b sec sm";x.type="button";x.textContent="Borrar";
+    x.onclick=async()=>{await db.from("trades").delete().eq("id",t.id);loadTrades()};
+    li.append(sp,x);ul.appendChild(li)});
+}
+async function loadTrades(){
+  const{data,error}=await db.from("trades").select("*").order("traded_at");
+  if(error)return say("No se pudo cargar la bitácora: "+error.message,"msg-app");
+  TRADES=data;renderTrades();
+}
+$("b-filter").onchange=renderTrades;
+$("btn-trade").onclick=async()=>{
+  if($("b-pnl").value==="")return say("Escribe el resultado de la operación.","msg-app");
+  const row={traded_at:new Date($("b-date").value||Date.now()).toISOString(),source:$("b-src").value,session:$("b-sess").value,instrument:$("b-inst").value.trim()||null,side:$("b-side").value,pnl:+$("b-pnl").value,risk:$("b-risk").value===""?null:+$("b-risk").value,setup:$("b-setup").value||null,followed_plan:$("b-plan").value||null,emotion:$("b-emo").value||null,note:$("b-note").value.trim()||null};
+  const{error}=await db.from("trades").insert(row);
+  if(error)return say("Error: "+error.message,"msg-app");
+  say("Operación guardada.","msg-app");$("b-pnl").value="";$("b-risk").value="";$("b-note").value="";$("b-date").value=nowLocal();loadTrades();
+};
 $("btn-signup").onclick=async()=>{
   say("Creando cuenta...");
   const{error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:location.origin}});
