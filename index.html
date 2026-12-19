@@ -72,6 +72,13 @@ input{width:100%;padding:12px;margin-bottom:10px;border-radius:8px;border:1px so
 label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
 dialog .b{width:100%;margin-top:6px}
 .msg{min-height:22px;font-size:14px;margin-top:10px;color:var(--muted)}
+select{width:100%;padding:12px;margin-bottom:6px;border-radius:8px;border:1px solid #3a3a45;background:var(--ink);color:inherit;font:16px var(--sans)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;display:none}
+.res b{display:block;margin-bottom:2px}
+.res.ok{background:rgba(240,40,125,.16);display:block}
+.res.warn{background:rgba(77,163,255,.16);display:block}
+.res.stop{background:rgba(255,90,54,.16);display:block}
 #app{display:none;padding:48px 0 80px}
 body.in #app{display:block}
 body.in #home{display:none}
@@ -163,7 +170,7 @@ body.in #home{display:none}
   <div style="margin-top:28px">
     <details><summary>¿Crear una cuenta cuesta algo?</summary><p>No. La cuenta gratis incluye bitácora básica y check-in antes y después de cada sesión. El curso es aparte y tú decides si lo quieres.</p></details>
     <details><summary>¿Necesito experiencia?</summary><p>No. El camino empieza en el backtesting.</p></details>
-    <details><summary>¿Me garantizan una cuenta de fondeo?</summary><p>No. Es un camino hacia tu evaluación, con una probabilidad que depende de cada trader.</p></details>
+    <details><summary>¿Me garantizan una cuenta de fondeo?</summary><p>No. El curso incluye una cuenta de evaluación de 25k cuando apruebas el periodo de backtesting. Que esa cuenta llegue a ser fondeada depende de la gestión de cada trader.</p></details>
   </div>
 </div></section>
 
@@ -176,6 +183,20 @@ body.in #home{display:none}
 
 <main id="app"><div class="w pn">
   <p>Sesión iniciada como <strong id="user-email"></strong></p>
+  <h2>Check-in</h2>
+  <small>Antes de operar anota cómo llegas. Al cerrar, cómo te fue con tu plan.</small>
+  <div class="two"><div><label for="c-kind">Momento</label><select id="c-kind"><option value="antes">Antes de operar</option><option value="despues">Después de operar</option></select></div>
+  <div><label for="c-sess">Sesión</label><select id="c-sess"><option value="manana">Mañana</option><option value="noche">Noche</option></select></div></div>
+  <div id="c-pre"><label for="c-mood">¿Cómo llegas?</label><select id="c-mood"></select>
+  <label for="c-conf">Confianza en tu plan</label><select id="c-conf"></select>
+  <label for="c-energy">Energía y descanso</label><select id="c-energy"></select></div>
+  <div id="c-post" style="display:none"><label for="c-plan">¿Seguiste tu plan?</label><select id="c-plan"><option value="si">Sí</option><option value="parcial">En parte</option><option value="no">No</option></select>
+  <label for="c-emo">Emoción dominante</label><select id="c-emo"></select>
+  <label for="c-imp">Impulsividad</label><select id="c-imp"></select></div>
+  <label for="c-note">Nota (opcional)</label><input id="c-note" type="text" maxlength="200">
+  <button class="b" id="btn-checkin" type="button">Guardar check-in</button>
+  <div class="res" id="c-res" role="status"></div>
+  <ul id="c-list"></ul>
   <h2>Mis reglas</h2>
   <small>Déjalo vacío si no quieres usar ese límite. Montos en dólares.</small>
   <label for="r-loss">Pérdida máxima por día</label><input id="r-loss" type="number" min="0" step="any" placeholder="Ej: 200">
@@ -220,7 +241,7 @@ function render(s){
   document.body.classList.toggle("in",!!s);
   $("btn-enter").textContent=s?"Salir":"Entrar";
   $("links").style.display=s?"none":"";
-  if(s){dlg.close();$("user-email").textContent=user.email;loadRules();loadSetups();window.scrollTo(0,0)}
+  if(s){dlg.close();$("user-email").textContent=user.email;loadRules();loadSetups();loadCheckins();window.scrollTo(0,0)}
 }
 const num=id=>{const v=$(id).value;return v===""?null:Number(v)};
 const show=(id,v)=>{$(id).value=v??""};
@@ -253,6 +274,35 @@ $("btn-add-setup").onclick=async()=>{
   if(error)return say("Error: "+error.message,"msg-app");
   $("setup-name").value="";say("","msg-app");loadSetups();
 };
+const MOODS=[["Calma","ok","Buen punto de partida. Sigue tu plan y respeta tu stop."],["Confianza","ok","Confía en tu plan, no en tu racha. Respeta tu stop."],["Euforia","warn","La euforia empuja a arriesgar de más. Reduce el tamaño de tus posiciones hoy."],["Ansiedad","warn","Haz una pausa de 10 minutos antes de entrar. Revisa tu plan, no el gráfico."],["Indecisión","warn","Si dudas, no entres. Espera una señal clara que cumpla tu plan."],["Cansancio","warn","Operar cansado cuesta caro. Reduce el tamaño o salta la sesión."],["Miedo a perderme algo","warn","Si tu plan no da señal, no hay operación. Habrá otra vela."],["Frustración","stop","Cierra el gráfico un rato. Hoy no es el día para recuperar lo que perdiste."],["Revancha","stop","Cierra el gráfico. Hoy no es el día para recuperar lo que perdiste."]];
+const LV={ok:"Listo para operar",warn:"Opera con precaución",stop:"Mejor pausa hoy"};
+const EMOS=["Confianza","Aceptación","Calma","Impulsividad","Miedo","Frustración","Duda"];
+const SC=["1 Muy baja","2 Baja","3 Media","4 Alta","5 Muy alta"];
+const fill=(id,a)=>{$(id).innerHTML="";a.forEach((t,i)=>{const o=document.createElement("option");o.value=Array.isArray(t)?t[0]:(id==="c-emo"?t:i+1);o.textContent=Array.isArray(t)?t[0]:t;$(id).appendChild(o)})};
+fill("c-mood",MOODS);fill("c-emo",EMOS);["c-conf","c-energy","c-imp"].forEach(i=>fill(i,SC));
+$("c-conf").value=3;$("c-energy").value=3;$("c-imp").value=1;
+$("c-kind").onchange=()=>{const a=$("c-kind").value==="antes";$("c-pre").style.display=a?"":"none";$("c-post").style.display=a?"none":"";$("c-res").className="res"};
+function result(l,t,m){const r=$("c-res");r.className="res "+l;r.innerHTML="";const b=document.createElement("b");b.textContent=t;r.append(b,m)}
+$("btn-checkin").onclick=async()=>{
+  const pre=$("c-kind").value==="antes";
+  const row={kind:$("c-kind").value,session:$("c-sess").value,note:$("c-note").value.trim()||null};
+  if(pre){row.mood=$("c-mood").value;row.confidence=+$("c-conf").value;row.energy=+$("c-energy").value}
+  else{row.followed_plan=$("c-plan").value;row.main_emotion=$("c-emo").value;row.impulsivity=+$("c-imp").value}
+  const{error}=await db.from("checkins").insert(row);
+  if(error)return result("stop","No se pudo guardar",error.message);
+  if(pre){const m=MOODS.find(x=>x[0]===row.mood);result(m[1],LV[m[1]],m[2])}
+  else result(row.followed_plan==="si"?"ok":"warn","Check-in guardado",row.followed_plan==="si"?"Respetar el plan es el resultado del día, sin importar el dinero.":"Anótalo sin juzgarte: ya sabes qué ajustar para la próxima sesión.");
+  $("c-note").value="";loadCheckins();
+};
+async function loadCheckins(){
+  const{data,error}=await db.from("checkins").select("*").order("created_at",{ascending:false}).limit(5);
+  if(error)return;
+  const ul=$("c-list");ul.innerHTML="";
+  data.forEach(c=>{const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span");
+    a.textContent=(c.kind==="antes"?"Antes":"Después")+" · "+(c.session==="manana"?"Mañana":"Noche")+" · "+(c.mood||c.main_emotion||"");
+    b.style.color="var(--gray)";b.textContent=new Date(c.created_at).toLocaleString("es-CO",{dateStyle:"short",timeStyle:"short"});
+    li.append(a,b);ul.appendChild(li)});
+}
 $("btn-signup").onclick=async()=>{
   say("Creando cuenta...");
   const{error}=await db.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:location.origin}});
