@@ -28,7 +28,8 @@ nav .w{display:flex;align-items:center;gap:22px;height:60px}
 nav .links{display:flex;gap:20px;margin-left:auto;font-size:14px}
 nav .links a{color:var(--gray);text-decoration:none}
 nav .links a:hover{color:var(--text)}
-@media(max-width:700px){nav .links{display:none}nav .lock+.b{margin-left:auto}}
+@media(max-width:700px){nav .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}nav .links{order:3;width:100%;margin:0;overflow-x:auto;white-space:nowrap}nav .lock+.links+.b{margin-left:auto}}
+.links a.act{color:var(--text)}
 .b{display:inline-block;background:var(--pink);color:var(--ink);border:0;border-radius:8px;padding:11px 20px;font:500 15px var(--sans);cursor:pointer;text-decoration:none}
 .b:hover{background:#FF6FA8}
 .b.sec{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
@@ -86,13 +87,41 @@ select{width:100%;padding:12px;margin-bottom:6px;border-radius:8px;border:1px so
 .st div{background:var(--surf);border-radius:10px;padding:10px 12px}
 .st b{display:block;font:600 20px var(--disp)}
 .st span{font-size:12px;color:var(--gray)}
+.vw{display:none}
+.vw.on{display:block}
+.page{padding:64px 0 72px}
+.page h1{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+.lead{color:var(--muted);font-size:18px;max-width:62ch}
+a.lk{display:block;text-decoration:none}
+a.lk:hover{background:var(--surf2)}
+.tag.ok{color:var(--gain);background:rgba(22,199,132,.14)}
+.note{color:var(--gray);font-size:14px;margin:24px 0;max-width:70ch}
+dialog{padding:0;width:min(880px,94vw)}
+.x{float:none;position:absolute;top:10px;right:14px;z-index:2}
+.dg{display:grid;grid-template-columns:1fr 1.1fr}
+.dl{background:linear-gradient(160deg,#2a0f1e,var(--surf));padding:32px;display:flex;flex-direction:column;gap:16px}
+.dl h2{font-size:28px;margin:0}
+.dl ul{list-style:none;display:grid;gap:12px;color:var(--muted);font-size:15px}
+.dl li{display:flex;gap:10px}
+.dl li:before{content:"✓";color:var(--pink);font-weight:700}
+.dl .fine{font-size:12px;color:var(--gray);margin-top:auto}
+.dr{padding:28px 32px}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink);border-radius:10px;padding:4px;margin-bottom:16px}
+.tabs2 button{border:0;background:none;color:var(--gray);padding:10px;border-radius:8px;font:500 15px var(--sans);cursor:pointer}
+.tabs2 button.on{background:var(--pink);color:var(--ink)}
+.pw{position:relative}
+.eye{position:absolute;right:10px;top:12px;background:none;border:0;color:var(--gray);font-size:13px;cursor:pointer}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);margin:8px 0}
+.ck input{width:auto;margin:3px 0 0}
+@media(max-width:720px){.dg{grid-template-columns:1fr}.dl{display:none}.dr{padding:24px 20px}}
+#acceso .dg{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:920px;margin:0 auto}
+#acceso .page{padding:40px 0 72px}
+#acceso .b{width:100%;margin-top:6px}
 .reg{display:none}
-dialog.r .reg{display:block}
-dialog.r .reg.two{display:grid}
+#acceso.r .reg{display:block}
+#acceso.r .reg.two{display:grid}
 dialog{max-height:92vh;overflow:auto}
-#app{display:none;padding:48px 0 80px}
-body.pv #app{display:block}
-body.pv #home{display:none}
+#app{padding:48px 0 80px}
 .pn{max-width:560px}
 .pn h2{font-size:24px;margin:30px 0 4px}
 .pn small{display:block;color:var(--gray);margin-bottom:6px}
@@ -113,16 +142,16 @@ body.pv #home{display:none}
 </defs></svg>
 
 <nav aria-label="Principal"><div class="w">
-  <a class="lock" href="#top" aria-label="pinkcap.club, inicio"><svg class="v" style="--c:var(--pink);--k:var(--ink)" aria-hidden="true"><use href="#vm"/></svg>pinkcap</a>
-  <div class="links" id="links"><a href="#top">Inicio</a><a href="#camino">Cómo funciona</a><a href="#pilares">Qué incluye</a><a href="#herramientas">Herramientas gratis</a><a href="#faq">Preguntas</a></div>
+  <a class="lock" href="#" data-go="home" aria-label="pinkcap, inicio"><svg class="v" style="--c:var(--pink);--k:var(--ink)" aria-hidden="true"><use href="#vm"/></svg>pinkcap</a>
+  <div class="links" id="links"><a href="#" data-go="home" class="act">Inicio</a><a href="#" data-go="academy">Academy</a><a href="#" data-go="fondeo">Empresas de fondeo</a><a href="#" data-go="tools">Herramientas</a><a href="#" data-go="sorteos">Sorteos y beneficios</a><a href="#" data-go="comunidad">Comunidad</a></div>
   <button class="b sm sec" id="btn-enter" type="button">Entrar</button>
 </div></nav>
 
-<main id="home">
-<header class="hero" id="top"><div class="w">
+<main class="vw on" id="home">
+<header class="hero"><div class="w">
   <h1>Opera con estrategia, disciplina y calma: nosotros te acompañamos.</h1>
-  <p>Entrenamiento, bitácora automática y un curso que te lleva del backtesting a tu evaluación de fondeo.</p>
-  <div class="acts"><button class="b" id="btn-start" type="button">Crear cuenta gratis</button><a class="b sec" href="#camino">Ver cómo funciona</a></div>
+  <p>Formación, herramientas y acompañamiento para traders de futuros: aprende, aplica, mejora y opera con mayor criterio.</p>
+  <div class="acts"><button class="b" id="btn-start" data-reg type="button">Crear cuenta gratis</button><button class="b sec" data-go="academy" type="button">Conocer Academy</button></div>
   <div class="seq" aria-hidden="true">
     <svg class="v" style="--c:var(--pink);--k:var(--ink)"><use href="#vm"/></svg>
     <svg class="v" style="--c:var(--gain);--k:var(--ink)"><use href="#vg"/></svg>
@@ -133,66 +162,129 @@ body.pv #home{display:none}
     <svg class="v" style="--c:var(--gain);--k:var(--ink)"><use href="#vg"/></svg>
   </div>
 </div></header>
-
-<section><div class="w">
-  <h2>La estrategia casi nunca es lo que falla. Es el proceso.</h2>
-  <p>Saltarte el plan después de una pérdida, operar de más o dudar en la entrada cuesta más que cualquier error técnico. Pinkcap te ayuda a ver esos momentos, entenderlos y entrenarlos.</p>
-</div></section>
-
-<section id="camino"><div class="w">
-  <h2>Un camino completo, paso a paso</h2>
-  <p>De tu primera prueba a tu primer retiro, con el mismo plan y el mismo hábito. El resultado depende de cada trader.</p>
+<section><div class="w"><h2>La estrategia casi nunca es lo que falla. Es el proceso.</h2>
+  <p>Saltarte el plan después de una pérdida, operar de más o dudar en la entrada cuesta más que cualquier error técnico. Pinkcap te ayuda a verlo, entenderlo y entrenarlo.</p></div></section>
+<section><div class="w"><h2>Un ecosistema, cuatro áreas</h2><p>Todo conectado bajo una misma cuenta.</p>
+  <div class="grid">
+    <a class="card lk" href="#" data-go="academy"><h3>Academy</h3><p>Formación y acompañamiento, desde cero o para evolucionar tu operativa.</p><span class="tag">Próximamente</span></a>
+    <a class="card lk" href="#" data-go="fondeo"><h3>Empresas de fondeo</h3><p>Compara prop firms (empresas de fondeo) según lo que necesitas.</p><span class="tag">Próximamente</span></a>
+    <a class="card lk" href="#" data-go="tools"><h3>Herramientas</h3><p>Check-in, bitácora y, más adelante, gestor de trading con inteligencia artificial.</p><span class="tag ok">Disponible</span></a>
+    <a class="card lk" href="#" data-go="comunidad"><h3>Comunidad y beneficios</h3><p>Redes, Discord, transmisiones en vivo, contenido audiovisual, sorteos y beneficios.</p><span class="tag">Próximamente</span></a>
+  </div></div></section>
+<section><div class="w"><h2>Aprender, aplicar, mejorar y operar con mayor criterio</h2>
   <ol class="road">
-    <li><b>Backtesting</b><span>Aprendes tu estrategia y mides tu riesgo.</span></li>
-    <li><b>Evaluación</b><span>Sigues tu plan en la prueba de la firma.</span></li>
-    <li><b>Fondeo</b><span>Mantienes el hábito con la cuenta fondeada.</span></li>
-    <li><b>Primer retiro</b><span>Cierras el ciclo con disciplina.</span></li>
-  </ol>
-</div></section>
-
-<section id="pilares"><div class="w">
-  <h2>Qué incluye</h2>
+    <li><b>Aprender</b><span>Formación con una ruta estructurada.</span></li>
+    <li><b>Aplicar</b><span>Reglas, setups y práctica.</span></li>
+    <li><b>Mejorar</b><span>Bitácora, estadísticas y check-ins.</span></li>
+    <li><b>Operar con criterio</b><span>Disciplina y gestión del riesgo.</span></li>
+  </ol></div></section>
+<section><div class="w"><h2>De uso gratuito con tu cuenta</h2>
+  <p>Crear tu cuenta no cuesta. Con ella sigues tu avance con tu propio usuario.</p>
   <div class="grid">
-    <div class="card"><h3>Psicotrading</h3><p>Acompañamiento en gestión emocional antes y después de cada sesión.</p></div>
-    <div class="card"><h3>Curso</h3><p>Proceso, disciplina, gestión del riesgo y estadística, del backtesting a tu cuenta de fondeo.</p></div>
-    <div class="card"><h3>Control de fondeo</h3><p>Vigila drawdown, objetivo y consistencia, y te avisa cuando te acercas al límite.</p></div>
-    <div class="card"><h3>Herramientas gratis</h3><p>Calculadoras y simulador de reglas, sin necesidad de cuenta.</p></div>
+    <div class="card"><h3>Check-in antes y después</h3><p>Anota cómo llegas y cómo te fue con tu plan en cada sesión.</p></div>
+    <div class="card"><h3>Bitácora con métricas</h3><p>Win rate, factor de beneficio, drawdown y más, con tus propias operaciones.</p></div>
+    <div class="card"><h3>Calculadoras</h3><p>Riesgo, tamaño de posición y relación riesgo/beneficio.</p><span class="tag">Próximamente</span></div>
   </div>
-  <ol class="road" style="margin-top:48px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <li><b>Registra tu sesión</b><span>Cada operación queda guardada con su resultado, sin hojas de cálculo.</span></li>
-    <li><b>Haz tu check-in antes y después</b><span>Antes anotas cómo llegas. Al cerrar, cómo te fue con tu plan y cómo te sentiste.</span></li>
-    <li><b>Aprende de tus estadísticas</b><span>Ves qué funciona de tu plan y qué ajustar, sea verde o rojo el día.</span></li>
-  </ol>
-</div></section>
-
-<section id="herramientas"><div class="w">
-  <h2>Herramientas gratis</h2>
-  <p>Sin cuenta y sin tarjeta.</p>
-  <div class="grid">
-    <div class="card"><h3>Riesgo por operación</h3><span class="tag">Pronto</span></div>
-    <div class="card"><h3>Tamaño de posición</h3><span class="tag">Pronto</span></div>
-    <div class="card"><h3>Relación riesgo/beneficio</h3><span class="tag">Pronto</span></div>
-    <div class="card"><h3>Simulador de reglas de fondeo</h3><span class="tag">Pronto</span></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="w">
-  <h2>Preguntas frecuentes</h2>
+  <div class="acts" style="margin-top:24px"><button class="b" data-reg type="button">Crear cuenta gratis</button></div></div></section>
+<section id="faq"><div class="w"><h2>Preguntas frecuentes</h2>
   <div style="margin-top:28px">
-    <details><summary>¿Crear una cuenta cuesta algo?</summary><p>No. La cuenta gratis incluye bitácora básica y check-in antes y después de cada sesión. El curso es aparte y tú decides si lo quieres.</p></details>
-    <details><summary>¿Necesito experiencia?</summary><p>No. El camino empieza en el backtesting.</p></details>
-    <details><summary>¿Me garantizan una cuenta de fondeo?</summary><p>No. El curso incluye una cuenta de evaluación de 25k cuando apruebas el periodo de backtesting. Que esa cuenta llegue a ser fondeada depende de la gestión de cada trader.</p></details>
-  </div>
-</div></section>
-
-<section class="band"><div class="w">
-  <h2>Opera con plan, no con impulso.</h2>
-  <button class="b dark" id="btn-end" type="button">Entrar al club</button>
-</div></section>
+    <details><summary>¿Crear una cuenta cuesta algo?</summary><p>No. Incluye herramientas de uso gratuito, como el check-in y la bitácora manual. Los servicios de Academy se anunciarán aparte.</p></details>
+    <details><summary>¿Necesito experiencia?</summary><p>No. Academy incluirá un camino para empezar desde cero.</p></details>
+    <details><summary>¿Me garantizan resultados o una cuenta de fondeo?</summary><p>No. Pinkcap no promete rentabilidad ni resultados. Ofrece formación, herramientas y acompañamiento; los resultados dependen de cada trader y del mercado.</p></details>
+  </div></div></section>
+<section class="band"><div class="w"><h2>Opera con plan, no con impulso.</h2><button class="b dark" id="btn-end" type="button">Entrar al club</button></div></section>
 <div class="w"><p class="risk"><b>Aviso de riesgo.</b> El trading conlleva riesgo de pérdida, incluso de todo el capital. Pinkcap es educativo, no ofrece asesoría financiera ni garantiza resultados. Opera solo con dinero que puedas perder y apégate a tu plan.</p></div>
 </main>
 
-<main id="app"><div class="w pn">
+<main class="vw" id="academy"><div class="w page">
+  <h1>Pinkcap Academy</h1>
+  <p class="lead">Formación y acompañamiento para traders de futuros, con NinjaTrader como plataforma base.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">1. Trader desde cero</h3><p>Para quien empieza: fundamentos, análisis técnico, gestión del riesgo, psicología y práctica, con el tutor de tu asistente Pinkcap.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">2. Evoluciona tu trading</h3><p>Para quien ya opera: una metodología con reglas de entrada, salida y gestión, y ejercicios para aplicarla, con el tutor de tu asistente Pinkcap.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">3. Diseña tu estrategia</h3><p>Tu asistente Pinkcap aprende de tu operativa y te ayuda a construir tu propia estrategia, con reglas claras.</p></div>
+    <div class="card"><span class="tag">En desarrollo</span><h3 style="margin-top:8px">4. Acompaña tu operativa</h3><p>Tu asistente, que ya conoce tu estrategia, te acompaña mientras operas. Un proyecto a futuro.</p></div>
+  </div>
+  <h2 style="margin:40px 0 0;font-size:24px">Un asistente, varios roles</h2>
+  <p class="lead" style="font-size:16px;margin-top:10px">Tu asistente Pinkcap tiene un mismo núcleo y desbloquea habilidades según el servicio que tomes: tutor, diseñador de tu estrategia y acompañante de tu operativa. Más adelante podría también ejecutar tu estrategia como bot.</p>
+  <p class="note">Contenido, precios y condiciones se anunciarán al lanzar cada servicio. Pinkcap no promete rentabilidad ni resultados.</p>
+  <button class="b" data-reg type="button">Crear cuenta gratis</button>
+</div></main>
+
+<main class="vw" id="fondeo"><div class="w page">
+  <span class="tag">Próximamente</span>
+  <h1 style="margin-top:10px">Empresas de fondeo (prop firms)</h1>
+  <p class="lead">Una prop firm es una empresa de fondeo: te da acceso a una cuenta con su capital si cumples sus reglas. Aquí las compararás según lo que necesitas.</p>
+  <div class="grid">
+    <div class="card"><h3>Pasar rápido</h3><p>Las evaluaciones más ágiles.</p></div>
+    <div class="card"><h3>La más económica</h3><p>Menor costo para empezar.</p></div>
+    <div class="card"><h3>Retiros diarios</h3><p>Firmas con retiros frecuentes.</p></div>
+    <div class="card"><h3>Sin evaluación</h3><p>Cuentas de acceso directo.</p></div>
+    <div class="card"><h3>Reglas y drawdown</h3><p>Límites de pérdida, objetivos y consistencia.</p></div>
+  </div>
+  <p class="note">Información de terceros, con fecha de verificación y distinguida del contenido patrocinado. Verifica siempre las condiciones en la web oficial de cada firma.</p>
+</div></main>
+
+<main class="vw" id="tools"><div class="w page">
+  <h1>Herramientas</h1>
+  <p class="lead">Lo que usas cada día para operar con más criterio.</p>
+  <h2 style="margin:36px 0 0">De uso gratuito con tu cuenta</h2>
+  <div class="grid">
+    <div class="card"><span class="tag ok">Disponible</span><h3 style="margin-top:8px">Check-in</h3><p>Antes y después de cada sesión.</p></div>
+    <div class="card"><span class="tag ok">Disponible</span><h3 style="margin-top:8px">Bitácora</h3><p>Tus operaciones, con estadísticas.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Calculadoras</h3><p>Riesgo, posición y relación riesgo/beneficio.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Indicadores básicos</h3><p>Para empezar a leer el mercado.</p></div>
+  </div>
+  <div class="acts" style="margin-top:20px"><button class="b" data-reg type="button">Crear cuenta gratis</button></div>
+  <h2 style="margin:48px 0 0">Gestor Pinkcap</h2>
+  <p class="lead" style="font-size:16px;margin-top:10px">Un gestor de trading y un gestor emocional que trabajan juntos: leen tus operaciones desde NinjaTrader, vigilan tus reglas y te ayudan a no salirte de tu plan. Irá incluido en la membresía y los cursos.</p>
+  <div class="grid"><div class="card"><span class="tag">En desarrollo</span><h3 style="margin-top:8px">Gestor de trading y emocional</h3><p>Dashboard avanzado, reportes y alertas.</p></div>
+  <div class="card"><span class="tag">En desarrollo</span><h3 style="margin-top:8px">Indicadores PRO</h3><p>Incluidos en los cursos.</p></div></div>
+</div></main>
+
+<main class="vw" id="comunidad"><div class="w page">
+  <h1>Comunidad y beneficios</h1>
+  <p class="lead">Aprender acompañado se nota. Estos espacios se irán abriendo.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Discord</h3><p>Un espacio para conversar y compartir proceso.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Redes sociales</h3><p>Contenido educativo y novedades.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Transmisiones en vivo</h3><p>Sesiones y análisis en directo.</p></div>
+    <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">Contenido audiovisual</h3><p>Videos, resúmenes y material educativo.</p></div>
+  </div>
+</div></main>
+
+<main class="vw" id="sorteos"><div class="w page">
+  <span class="tag">Próximamente</span>
+  <h1 style="margin-top:10px">Sorteos y beneficios</h1>
+  <p class="lead">Premios y ventajas para quienes forman parte de Pinkcap. Se activarán cuando estén listas sus bases y condiciones.</p>
+  <div class="grid">
+    <div class="card"><h3>Sorteos</h3><p>Cuentas de fondeo y otros premios, con bases públicas.</p></div>
+    <div class="card"><h3>Tickets</h3><p>Participaciones por compras validadas con el código Pinkcap.</p></div>
+    <div class="card"><h3>Leaderboard</h3><p>Ranking de participación con tu nombre de usuario.</p></div>
+    <div class="card"><h3>Beneficios para miembros</h3><p>Descuentos y ventajas dentro del ecosistema.</p></div>
+  </div>
+  <p class="note">Cada sorteo tendrá bases y condiciones publicadas antes de abrirse. Participar no implica ninguna garantía de resultado.</p>
+</div></main>
+<main class="vw" id="acceso"><div class="w page"><div class="dg">
+    <aside class="dl"><span class="lock"><svg class="v" style="--c:var(--pink);--k:var(--ink)" aria-hidden="true"><use href="#vm"/></svg>pinkcap</span>
+      <h2>Entra y opera con más criterio</h2>
+      <ul><li>Check-in antes y después de cada sesión, para operar con calma.</li><li>Bitácora con tus métricas y tu evolución, ligada a tu usuario.</li><li>Herramientas gratuitas que iremos sumando: calculadoras e indicadores básicos.</li><li>Novedades de Academy y del comparador de prop firms.</li></ul>
+      <p class="fine">Contenido educativo. Pinkcap no promete rentabilidad ni resultados.</p></aside>
+    <div class="dr">
+      <div class="tabs2"><button id="tab-reg" type="button">Crear cuenta</button><button id="tab-log" class="on" type="button">Iniciar sesión</button></div>
+      <h2 id="dlg-t" style="font-size:22px;margin-bottom:8px">Bienvenido de nuevo</h2>
+      <div class="reg"><label for="username">Nombre de usuario</label><input id="username" type="text" maxlength="20" autocomplete="username" placeholder="Ej: danimezaj"><small style="font-size:12px;color:var(--gray)">Sin espacios: letras, números o guion bajo. Así te verás en la web.</small></div>
+      <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email" placeholder="tu@correo.com">
+      <div class="reg two"><div><label for="country">País</label><select id="country"></select></div><div><label for="whats">WhatsApp (opcional)</label><input id="whats" type="tel" placeholder="+57 300 000 0000"></div></div>
+      <label for="password">Contraseña</label><div class="pw"><input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 8 caracteres"><button class="eye" type="button">Mostrar</button></div>
+      <div class="reg"><label for="password2">Repite la contraseña</label><div class="pw"><input id="password2" type="password" autocomplete="new-password"><button class="eye" type="button">Mostrar</button></div>
+      <label class="ck"><input id="consent" type="checkbox"><span>Acepto los términos y el tratamiento de mis datos personales.</span></label>
+      <label class="ck"><input id="mkt" type="checkbox"><span>Quiero recibir novedades de Pinkcap por correo (opcional). Puedo darme de baja cuando quiera.</span></label></div>
+      <button class="b" id="btn-main" type="button">Iniciar sesión</button>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </div></div></main>
+<main class="vw" id="app"><div class="w pn">
   <div class="row" style="justify-content:space-between;align-items:center"><p>Hola, <strong id="p-who"></strong></p><button class="b sec sm" id="btn-out" type="button">Salir</button></div>
   <div class="tabs"><button type="button" data-t="t-checkin" class="on">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-acc">Cuentas</button><button type="button" data-t="t-rules">Reglas y setups</button><button type="button" data-t="t-prof">Perfil</button></div>
   <div class="tp" id="t-checkin"><h2>Check-in</h2>
@@ -257,59 +349,41 @@ body.pv #home{display:none}
   <ul id="setups-list"></ul>
   <div class="row"><input id="setup-name" type="text" placeholder="Nombre del setup" aria-label="Nombre del setup"><button class="b" id="btn-add-setup" type="button">Agregar</button></div>
   </div>
-  <div class="tp" id="t-prof" style="display:none"><h2>Perfil</h2>
-  <small>Correo: <span id="user-email"></span></small>
-  <p id="p-hint" style="display:none;color:var(--doji);font-size:14px;margin:8px 0">Elige un nombre de usuario: así te verás en pinkcap en lugar de tu correo.</p>
-  <label for="p-name">Nombre de usuario</label><input id="p-name" type="text" maxlength="20" placeholder="Ej: danimezaj" autocomplete="username">
-  <small>De 3 a 20 caracteres: letras, números o guion bajo.</small>
-  <button class="b" id="btn-prof" type="button">Guardar nombre</button></div><div class="msg" id="msg-app" role="status"></div>
+  <div class="tp" id="t-prof" style="display:none"><h2>Perfil</h2><small>Usuario: <span id="p-user"></span></small><small>Correo: <span id="user-email"></span></small></div><div class="msg" id="msg-app" role="status"></div>
 </div></main>
 
 <footer><div class="w">pinkcap.club. Contenido educativo, sin asesoría financiera ni garantía de resultados.</div></footer>
 
-<dialog id="dlg" aria-labelledby="dlg-t">
-  <button class="x" id="dlg-x" type="button" aria-label="Cerrar">×</button>
-  <h2 id="dlg-t">Entra a pinkcap</h2>
-  <p class="sub">Tu cuenta es gratis y opcional.</p>
-  <div class="reg"><label for="username">Nombre de usuario</label><input id="username" type="text" maxlength="20" autocomplete="username" placeholder="Ej: danimezaj"></div>
-  <label for="email">Correo electrónico</label><input id="email" type="email" autocomplete="email">
-  <div class="reg two"><div><label for="country">País</label><select id="country"></select></div><div><label for="whats">WhatsApp (opcional)</label><input id="whats" type="tel" placeholder="+57 300 000 0000"></div></div>
-  <label for="password">Contraseña (mínimo 6 caracteres)</label><input id="password" type="password" autocomplete="current-password">
-  <div class="reg"><label for="password2">Repite la contraseña</label><input id="password2" type="password" autocomplete="new-password">
-  <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px"><input id="consent" type="checkbox" style="width:auto;margin:3px 0 0">Acepto los términos y el tratamiento de mis datos personales.</label></div>
-  <button class="b" id="btn-main" type="button">Iniciar sesión</button>
-  <button class="b sec" id="btn-switch" type="button">Crear cuenta</button>
-  <div class="msg" id="msg" role="status"></div>
-</dialog>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
 const db=window.supabase.createClient("https://fyablpajeuujjwpwjbpp.supabase.co","sb_publishable_wYeAU9wQKvsj8SvRh9uPbw_dmwqWrsk");
-const $=id=>document.getElementById(id),dlg=$("dlg");
+const $=id=>document.getElementById(id),dlg=$("acceso");
 let user=null;
 const say=(t,id="msg")=>{$(id).textContent=t};
-const open=()=>{say("");dlg.showModal();$(reg?"username":"email").focus()};
-const view=v=>{document.body.classList.toggle("pv",v==="panel");if(v==="panel")window.scrollTo(0,0)};
-$("btn-enter").onclick=$("btn-end").onclick=()=>user?view("panel"):(mode(false),open());
-$("btn-start").onclick=()=>user?view("panel"):(mode(true),open());
+const open=()=>{say("");view("acceso");$(reg?"username":"email").focus()};
+let cur="home";const VIEWS=["home","academy","fondeo","tools","sorteos","comunidad","acceso","app"];
+const view=v=>{cur=v;VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("act",a.dataset.go===v));window.scrollTo(0,0)};
+document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();view(a.dataset.go)}));
+document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>user?view("app"):(mode(true),open()));
+$("btn-enter").onclick=$("btn-end").onclick=()=>user?view("app"):(mode(false),open());
+$("btn-start").onclick=()=>user?view("app"):(mode(true),open());
 $("btn-out").onclick=()=>db.auth.signOut();
-document.querySelectorAll("#links a,.lock").forEach(a=>a.addEventListener("click",()=>view("home")));
-$("dlg-x").onclick=()=>dlg.close();
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 
 let PROFILE=null;
 async function loadProfile(){
   const{data}=await db.from("profiles").select("display_name").maybeSingle();
   PROFILE=data||{};const n=PROFILE.display_name;
   $("btn-enter").textContent=n?"@"+n:"Mi cuenta";
-  $("btn-start").textContent="Ir a mi panel";
+  document.querySelectorAll("[data-reg]").forEach(b=>b.textContent="Ir a mi panel");
   $("p-who").textContent=n?"@"+n:user.email;
-  $("p-name").value=n||"";$("p-hint").style.display=n?"none":"block";
+  $("p-user").textContent=n?"@"+n:"—";
 }
 async function render(s){
   user=s?s.user:null;
-  if(!s){PROFILE=null;view("home");$("btn-enter").textContent="Entrar";$("btn-start").textContent="Crear cuenta gratis";return}
-  dlg.close();$("user-email").textContent=user.email;
+  if(!s){PROFILE=null;view("home");$("btn-enter").textContent="Entrar";document.querySelectorAll("[data-reg]").forEach(b=>b.textContent="Crear cuenta gratis");return}
+  if(cur==="acceso")view("app");$("user-email").textContent=user.email;
   await loadProfile();
   loadRules();loadSetups();loadCheckins();loadAccs();loadTrades();
 }
@@ -420,13 +494,6 @@ $("btn-trade").onclick=async()=>{
   say("Operación guardada.","msg-app");$("b-pnl").value="";$("b-risk").value="";$("b-note").value="";$("b-date").value=nowLocal();loadTrades();
 };
 const UN=/^[A-Za-z0-9_]{3,20}$/;
-$("btn-prof").onclick=async()=>{
-  const u=$("p-name").value.trim().replace(/^@/,"");
-  if(!UN.test(u))return say("Usa de 3 a 20 caracteres: letras, números o guion bajo.","msg-app");
-  const{error}=await db.from("profiles").update({display_name:u}).eq("id",user.id);
-  if(error)return say(error.code==="23505"?"Ese nombre ya está en uso. Prueba con otro.":"Error: "+error.message,"msg-app");
-  say("Nombre guardado.","msg-app");loadProfile();
-};
 const mny=v=>{let t=String(v||"").replace(/[\s\u00a0\u202f]/g,"").replace("$","");const neg=/^\(.*\)$/.test(t)||t.startsWith("-");t=t.replace(/[()\-]/g,"");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");const n=parseFloat(t);return isNaN(n)?null:(neg?-n:n)};
 const dt=v=>{const m=String(v||"").replace(/[\u00a0\u202f]/g," ").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\.?)?/i);if(!m)return null;let h=+m[4];const ap=(m[7]||"").toLowerCase();if(ap==="p"&&h<12)h+=12;if(ap==="a"&&h===12)h=0;return new Date(+m[3],+m[2]-1,+m[1],h,+m[5],+(m[6]||0))};
 $("btn-import").onclick=async()=>{
@@ -475,21 +542,22 @@ $("btn-acc").onclick=async()=>{
   say("Cuenta guardada.","msg-app");["a-name","a-firm","a-ref","a-size","a-dd","a-dll","a-target","a-mind","a-mdays"].forEach(i=>$(i).value="");loadAccs();
 };
 let reg=false;
-const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("dlg-t").textContent=r?"Crea tu cuenta":"Entra a pinkcap";$("btn-main").textContent=r?"Crear cuenta":"Iniciar sesión";$("btn-switch").textContent=r?"Ya tengo cuenta":"Crear cuenta";$("password").autocomplete=r?"new-password":"current-password";say("")};
-$("btn-switch").onclick=()=>mode(!reg);
+const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("tab-reg").classList.toggle("on",r);$("tab-log").classList.toggle("on",!r);$("dlg-t").textContent=r?"Crea tu cuenta gratis":"Bienvenido de nuevo";$("btn-main").textContent=r?"Crear mi cuenta":"Iniciar sesión";$("password").autocomplete=r?"new-password":"current-password";say("")};
+$("tab-reg").onclick=()=>mode(true);$("tab-log").onclick=()=>mode(false);
+document.querySelectorAll(".eye").forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Mostrar":"Ocultar"});
 $("btn-main").onclick=()=>reg?signup():login();
 async function signup(){
   const u=$("username").value.trim(),w=$("whats").value.replace(/[\s()-]/g,""),pw=$("password").value;
   if(!UN.test(u))return say("Elige un usuario de 3 a 20 caracteres: letras, números o guion bajo.");
   if(!$("email").value.trim())return say("Escribe tu correo.");
   if(w&&!/^\+?\d{7,15}$/.test(w))return say("Revisa el número de WhatsApp.");
-  if(pw.length<6)return say("La contraseña debe tener al menos 6 caracteres.");
+  if(pw.length<8)return say("La contraseña debe tener al menos 8 caracteres.");
   if(pw!==$("password2").value)return say("Las contraseñas no coinciden.");
   if(!$("consent").checked)return say("Debes aceptar los términos y el tratamiento de datos.");
   say("Creando cuenta...");
   const{data:libre}=await db.rpc("username_available",{u});
   if(libre===false)return say("Ese nombre de usuario ya está en uso. Prueba con otro.");
-  const{error}=await db.auth.signUp({email:$("email").value.trim(),password:pw,options:{emailRedirectTo:location.origin,data:{username:u,country:$("country").value,whatsapp:w||null}}});
+  const{error}=await db.auth.signUp({email:$("email").value.trim(),password:pw,options:{emailRedirectTo:location.origin,data:{username:u,country:$("country").value,whatsapp:w||null,marketing:$("mkt").checked}}});
   say(error?"Error: "+error.message:"Cuenta creada. Revisa tu correo para confirmarla.");
 }
 async function login(){
