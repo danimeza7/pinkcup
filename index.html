@@ -497,7 +497,7 @@ async function login(){
   const{error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
   say(error?"Error: "+error.message:"");
 }
-db.auth.onAuthStateChange((_e,s)=>render(s));
+db.auth.onAuthStateChange((_e,s)=>{setTimeout(()=>render(s),0)});
 db.auth.getSession().then(({data})=>render(data.session));
 </script>
 </body>
