@@ -122,7 +122,28 @@ dialog{padding:0;width:min(880px,94vw)}
 #acceso.r .reg.two{display:grid}
 dialog{max-height:92vh;overflow:auto}
 #app{padding:48px 0 80px}
-.pn{max-width:560px}
+.pn{max-width:1100px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 28px}
+.pn>.row:first-child{grid-column:1/-1}
+.pn .tabs{grid-column:1;grid-row:2;flex-direction:column;border-bottom:0;margin:0;overflow:visible;align-self:start}
+.pn .tabs button{text-align:left;border-bottom:0;border-left:2px solid transparent;padding:10px 12px}
+.pn .tabs button.on{border-color:var(--pink);background:var(--surf);border-radius:0 8px 8px 0}
+.tp{grid-column:2;grid-row:2;min-width:0}
+.tp:not(#t-res){max-width:640px}
+.pn>.msg{grid-column:2}
+@media(max-width:800px){.pn{grid-template-columns:1fr}.pn .tabs{grid-column:1;grid-row:auto;flex-direction:row;overflow-x:auto}.tp,.pn>.msg{grid-column:1;grid-row:auto}}
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:14px}
+.dash .wide{grid-column:1/-1}
+.dash h3{font-size:16px;margin-bottom:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal div{background:var(--ink);border-radius:8px;min-height:52px;padding:4px 6px;font-size:11px;color:var(--gray);overflow:hidden}
+.cal div b{display:block;font:600 12px var(--disp);color:var(--text)}
+.cal div.h{background:none;min-height:0;padding:0;text-align:center}
+.cal .g{background:rgba(22,199,132,.16)}
+.cal .r{background:rgba(255,90,54,.16)}
+.cal .u{background:rgba(77,163,255,.16)}
+.hr{display:grid;grid-template-columns:1.3fr 1fr .8fr .9fr;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.in-only{display:none}
+body.logged .in-only{display:block}
 .pn h2{font-size:24px;margin:30px 0 4px}
 .pn small{display:block;color:var(--gray);margin-bottom:6px}
 .pn .b{width:100%;margin-top:10px}
@@ -164,12 +185,13 @@ dialog{max-height:92vh;overflow:auto}
 </div></header>
 <section><div class="w"><h2>La estrategia casi nunca es lo que falla. Es el proceso.</h2>
   <p>Saltarte el plan después de una pérdida, operar de más o dudar en la entrada cuesta más que cualquier error técnico. Pinkcap te ayuda a verlo, entenderlo y entrenarlo.</p></div></section>
-<section><div class="w"><h2>Un ecosistema, cuatro áreas</h2><p>Todo conectado bajo una misma cuenta.</p>
+<section><div class="w"><h2>Todo Pinkcap en una sola cuenta</h2><p>Todo conectado bajo una misma cuenta.</p>
   <div class="grid">
     <a class="card lk" href="#" data-go="academy"><h3>Academy</h3><p>Formación y acompañamiento, desde cero o para evolucionar tu operativa.</p><span class="tag">Próximamente</span></a>
     <a class="card lk" href="#" data-go="fondeo"><h3>Empresas de fondeo</h3><p>Compara prop firms (empresas de fondeo) según lo que necesitas.</p><span class="tag">Próximamente</span></a>
     <a class="card lk" href="#" data-go="tools"><h3>Herramientas</h3><p>Check-in, bitácora y, más adelante, gestor de trading con inteligencia artificial.</p><span class="tag ok">Disponible</span></a>
-    <a class="card lk" href="#" data-go="comunidad"><h3>Comunidad y beneficios</h3><p>Redes, Discord, transmisiones en vivo, contenido audiovisual, sorteos y beneficios.</p><span class="tag">Próximamente</span></a>
+    <a class="card lk" href="#" data-go="sorteos"><h3>Sorteos y beneficios</h3><p>Premios, tickets y ventajas para quienes forman parte de Pinkcap.</p><span class="tag">Próximamente</span></a>
+    <a class="card lk" href="#" data-go="comunidad"><h3>Comunidad</h3><p>Redes, Discord, transmisiones en vivo y contenido audiovisual.</p><span class="tag">Próximamente</span></a>
   </div></div></section>
 <section><div class="w"><h2>Aprender, aplicar, mejorar y operar con mayor criterio</h2>
   <ol class="road">
@@ -205,6 +227,7 @@ dialog{max-height:92vh;overflow:auto}
     <div class="card"><span class="tag">Próximamente</span><h3 style="margin-top:8px">3. Diseña tu estrategia</h3><p>Tu asistente Pinkcap aprende de tu operativa y te ayuda a construir tu propia estrategia, con reglas claras.</p></div>
     <div class="card"><span class="tag">En desarrollo</span><h3 style="margin-top:8px">4. Acompaña tu operativa</h3><p>Tu asistente, que ya conoce tu estrategia, te acompaña mientras operas. Un proyecto a futuro.</p></div>
   </div>
+  <div class="card in-only" style="margin-top:28px"><h3>Tu Academy</h3><p>Aquí verás los servicios que contrates, el material de tus cursos y tu avance académico. Se activará con tu primer servicio.</p></div>
   <h2 style="margin:40px 0 0;font-size:24px">Cada servicio incluye su asistente</h2>
   <p class="lead" style="font-size:16px;margin-top:10px">Cada servicio de Academy incluye un asistente Pinkcap con un rol propio: tutor que refuerza lo aprendido, diseñador de tu estrategia o acompañante de tu operativa.</p>
   <p class="note">Contenido, precios y condiciones se anunciarán al lanzar cada servicio. Pinkcap no promete rentabilidad ni resultados.</p>
@@ -263,13 +286,14 @@ dialog{max-height:92vh;overflow:auto}
     <div class="card"><h3>Leaderboard</h3><p>Ranking de participación con tu nombre de usuario.</p></div>
     <div class="card"><h3>Beneficios para miembros</h3><p>Descuentos y ventajas dentro del ecosistema.</p></div>
   </div>
+  <div class="card in-only" style="margin-top:24px"><h3>Tu participación</h3><p>Tus tickets, tu posición en el leaderboard y los premios por reclamar aparecerán aquí.</p></div>
   <p class="note">Cada sorteo tendrá bases y condiciones publicadas antes de abrirse. Participar no implica ninguna garantía de resultado.</p>
 </div></main>
 <main class="vw" id="acceso"><div class="w page"><div class="dg">
     <aside class="dl"><span class="lock"><svg class="v" style="--c:var(--pink);--k:var(--ink)" aria-hidden="true"><use href="#vm"/></svg>pinkcap</span>
       <h2>Entra y opera con más criterio</h2>
-      <ul><li>Check-in antes y después de cada sesión, para operar con calma.</li><li>Bitácora con tus métricas y tu evolución, ligada a tu usuario.</li><li>Herramientas gratuitas que iremos sumando: calculadoras e indicadores básicos.</li><li>Novedades de Academy y del comparador de prop firms.</li></ul>
-      <p class="fine">Contenido educativo. Pinkcap no promete rentabilidad ni resultados.</p></aside>
+      <ul><li>Check-in antes y después de cada sesión, para operar con calma y enfoque.</li><li>Bitácora con tus métricas y tu evolución, ligada a tu usuario.</li><li>Herramientas gratuitas que iremos sumando: calculadoras e indicadores básicos.</li><li>Novedades de Academy y de las empresas de fondeo.</li></ul>
+      <p class="fine">Contenido educativo. Pinkcap no promete rentabilidad ni resultados: te da formación, herramientas y acompañamiento para que decidas con criterio.</p></aside>
     <div class="dr">
       <div class="tabs2"><button id="tab-reg" type="button">Crear cuenta</button><button id="tab-log" class="on" type="button">Iniciar sesión</button></div>
       <h2 id="dlg-t" style="font-size:22px;margin-bottom:8px">Bienvenido de nuevo</h2>
@@ -286,8 +310,16 @@ dialog{max-height:92vh;overflow:auto}
   </div></div></main>
 <main class="vw" id="app"><div class="w pn">
   <div class="row" style="justify-content:space-between;align-items:center"><p>Hola, <strong id="p-who"></strong></p><button class="b sec sm" id="btn-out" type="button">Salir</button></div>
-  <div class="tabs"><button type="button" data-t="t-checkin" class="on">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-acc">Cuentas</button><button type="button" data-t="t-rules">Reglas y setups</button><button type="button" data-t="t-prof">Perfil</button></div>
-  <div class="tp" id="t-checkin"><h2>Check-in</h2>
+  <div class="tabs"><button type="button" data-t="t-res" class="on">Resumen</button><button type="button" data-t="t-checkin">Check-in</button><button type="button" data-t="t-bit">Bitácora</button><button type="button" data-t="t-acc">Cuentas</button><button type="button" data-t="t-rules">Reglas y setups</button><button type="button" data-t="t-prof">Perfil</button></div>
+  <div class="tp" id="t-res"><div class="row" style="align-items:end;justify-content:space-between;flex-wrap:wrap"><h2 style="margin:0">Resumen</h2><div style="min-width:220px"><label for="r-acc" style="margin:0 0 4px">Cuenta</label><select id="r-acc"></select></div></div>
+  <div class="st" id="res-kpi"></div>
+  <div class="dash">
+    <div class="card"><h3>Curva de balance</h3><div id="res-chart"></div></div>
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 id="cal-t" style="margin:0"></h3><div class="row"><button class="b sec sm" id="cal-prev" type="button">‹</button><button class="b sec sm" id="cal-next" type="button">›</button></div></div>
+      <div class="row" style="margin:10px 0"><button class="b sm" id="cm-pnl" type="button">Resultado</button><button class="b sec sm" id="cm-plan" type="button">Disciplina</button></div><div class="cal" id="cal"></div></div>
+    <div class="card wide"><h3>Últimas jornadas</h3><div id="res-hist"></div></div>
+  </div></div>
+  <div class="tp" id="t-checkin" style="display:none"><h2>Check-in</h2>
   <small>Antes de operar anota cómo llegas. Al cerrar, cómo te fue con tu plan.</small>
   <div class="two"><div><label for="c-kind">Momento</label><select id="c-kind"><option value="antes">Antes de operar</option><option value="despues">Después de operar</option></select></div>
   <div><label for="c-sess">Sesión</label><select id="c-sess"><option value="manana">Mañana</option><option value="noche">Noche</option></select></div></div>
@@ -307,8 +339,7 @@ dialog{max-height:92vh;overflow:auto}
   <div class="st" id="stats"></div>
   <details style="max-width:none;border-top:0;padding:10px 0"><summary>Subir operaciones desde NinjaTrader (CSV)</summary>
   <small style="margin-top:8px">En Trade Performance, abre la pestaña Trades y exporta el CSV. Si subes el mismo archivo otra vez, no se duplica.</small>
-  <div class="two"><div><label for="i-src">Tipo de cuenta</label><select id="i-src"><option value="propio">Capital propio</option><option value="evaluacion">Evaluación</option><option value="fondeada">Fondeada</option><option value="backtesting">Backtesting</option><option value="bot">Bot</option></select></div>
-  <div><label for="i-file">Archivo CSV</label><input id="i-file" type="file" accept=".csv,text/csv"></div></div>
+  <label for="i-file">Archivo CSV</label><input id="i-file" type="file" accept=".csv,text/csv"><div id="i-accs"></div>
   <button class="b sec" id="btn-import" type="button">Subir operaciones</button></details>
   <label for="b-acc">Cuenta (opcional)</label><select id="b-acc"></select>
   <div class="two"><div><label for="b-date">Fecha y hora</label><input id="b-date" type="datetime-local"></div>
@@ -352,7 +383,7 @@ dialog{max-height:92vh;overflow:auto}
   <div class="tp" id="t-prof" style="display:none"><h2>Perfil</h2><small>Usuario: <span id="p-user"></span></small><small>Correo: <span id="user-email"></span></small></div><div class="msg" id="msg-app" role="status"></div>
 </div></main>
 
-<footer><div class="w">pinkcap.club. Contenido educativo, sin asesoría financiera ni garantía de resultados.</div></footer>
+<footer><div class="w">pinkcap.club. Contenido educativo, sin asesoría financiera ni garantía de resultados. Formación, herramientas y acompañamiento para decidir con criterio.</div></footer>
 
 
 
@@ -381,7 +412,7 @@ async function loadProfile(){
   $("p-user").textContent=n?"@"+n:"—";
 }
 async function render(s){
-  user=s?s.user:null;
+  user=s?s.user:null;document.body.classList.toggle("logged",!!s);
   if(!s){PROFILE=null;view("home");$("btn-enter").textContent="Entrar";document.querySelectorAll("[data-reg]").forEach(b=>b.textContent="Crear cuenta gratis");return}
   if(cur==="acceso")view("app");$("user-email").textContent=user.email;
   await loadProfile();
@@ -483,7 +514,7 @@ function renderTrades(){
 async function loadTrades(){
   const{data,error}=await db.from("trades").select("*").order("traded_at");
   if(error)return say("No se pudo cargar la bitácora: "+error.message,"msg-app");
-  TRADES=data;renderTrades();
+  TRADES=data;renderTrades();renderRes();
 }
 $("b-filter").onchange=renderTrades;
 $("btn-trade").onclick=async()=>{
@@ -496,29 +527,47 @@ $("btn-trade").onclick=async()=>{
 const UN=/^[A-Za-z0-9_]{3,20}$/;
 const mny=v=>{let t=String(v||"").replace(/[\s\u00a0\u202f]/g,"").replace("$","");const neg=/^\(.*\)$/.test(t)||t.startsWith("-");t=t.replace(/[()\-]/g,"");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");const n=parseFloat(t);return isNaN(n)?null:(neg?-n:n)};
 const dt=v=>{const m=String(v||"").replace(/[\u00a0\u202f]/g," ").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(?:([ap])\.?\s*m\.?)?/i);if(!m)return null;let h=+m[4];const ap=(m[7]||"").toLowerCase();if(ap==="p"&&h<12)h+=12;if(ap==="a"&&h===12)h=0;return new Date(+m[3],+m[2]-1,+m[1],h,+m[5],+(m[6]||0))};
-$("btn-import").onclick=async()=>{
-  const f=$("i-file").files[0];if(!f)return say("Elige un archivo CSV.","msg-app");
+async function parseCsv(f){
   const lines=(await f.text()).replace(/^\uFEFF/,"").split(/\r?\n/).filter(l=>l.trim());
   const dl=(lines[0].match(/;/g)||[]).length>=(lines[0].match(/,/g)||[]).length?";":",";
   const H=lines[0].split(dl).map(x=>x.trim()),ix=n=>H.indexOf(n);
-  if(ix("E/X")>=0)return say("Ese es el archivo de ejecuciones. Sube el de Trades.","msg-app");
-  if(["Instrument","Market pos.","Profit","Entry time"].some(n=>ix(n)<0))return say("No reconozco las columnas. Debe ser el CSV de Trades de NinjaTrader.","msg-app");
-  const rows=[];
+  if(ix("E/X")>=0)return{err:"Ese es el archivo de ejecuciones. Sube el de Trades."};
+  if(["Instrument","Market pos.","Profit","Entry time"].some(n=>ix(n)<0))return{err:"No reconozco las columnas. Debe ser el CSV de Trades de NinjaTrader."};
+  const rows=[],seen={};
   for(const l of lines.slice(1)){
     const c=l.split(dl),g=n=>(c[ix(n)]||"").trim(),d=dt(g("Entry time")),p=mny(g("Profit"));
     if(!d||p===null)continue;
-    rows.push({user_id:user.id,traded_at:d.toISOString(),source:$("i-src").value,session:d.getHours()<15?"manana":"noche",instrument:g("Instrument")||null,side:/short/i.test(g("Market pos."))?"venta":"compra",pnl:p,_ref:g("Account"),external_id:["Account","Instrument","Entry time","Exit time","Entry price","Exit price"].map(g).join("|")});
+    let k=["Account","Instrument","Entry time","Exit time","Entry price","Exit price"].map(g).join("|");
+    seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+="|#"+seen[k];
+    rows.push({user_id:user.id,traded_at:d.toISOString(),session:d.getHours()<15?"manana":"noche",instrument:g("Instrument")||null,side:/short/i.test(g("Market pos."))?"venta":"compra",pnl:p,_ref:g("Account"),external_id:k});
   }
-  if(!rows.length)return say("No encontré operaciones en el archivo.","msg-app");
+  return rows.length?{rows}:{err:"No encontré operaciones en el archivo."};
+}
+let PEND=null;
+$("i-file").onchange=async()=>{
+  const f=$("i-file").files[0],box=$("i-accs");box.innerHTML="";PEND=null;if(!f)return;
+  const r=await parseCsv(f);if(r.err)return say(r.err,"msg-app");
+  PEND=r.rows;
+  [...new Set(r.rows.map(x=>x._ref).filter(Boolean))].forEach(ref=>{
+    const a=ACCS.find(x=>x.external_ref===ref),n=r.rows.filter(x=>x._ref===ref).length;
+    const l=document.createElement("label"),s=document.createElement("select");
+    l.textContent="Cuenta "+ref+" ("+n+" operaciones)"+(a?" · ya registrada":" · nueva: elige su tipo");
+    s.dataset.ref=ref;Object.entries(KIND).forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;s.appendChild(o)});
+    if(a){s.value=a.kind;s.disabled=true}else s.value="fondeada";
+    box.append(l,s)});
+  say(r.rows.length+" operaciones leídas. Revisa el tipo de cada cuenta y pulsa Subir.","msg-app");
+};
+$("btn-import").onclick=async()=>{
+  if(!PEND)return say("Elige un archivo CSV.","msg-app");
   say("Subiendo...","msg-app");
-  const kind=$("i-src").value;
-  for(const ref of new Set(rows.map(r=>r._ref).filter(Boolean))){
-    if(!ACCS.some(a=>a.external_ref===ref)){const{error:e}=await db.from("accounts").insert({name:KIND[kind]+" "+ref.slice(-4),kind,external_ref:ref});if(e)return say("Error al crear la cuenta: "+e.message,"msg-app");await loadAccs()}
+  const sel={};document.querySelectorAll("#i-accs select").forEach(x=>sel[x.dataset.ref]=x.value);
+  for(const ref of Object.keys(sel)){
+    if(!ACCS.some(a=>a.external_ref===ref)){const{error:e}=await db.from("accounts").insert({name:KIND[sel[ref]]+" "+ref.slice(-4),kind:sel[ref],external_ref:ref});if(e)return say("Error al crear la cuenta: "+e.message,"msg-app");await loadAccs()}
   }
-  rows.forEach(r=>{const a=ACCS.find(x=>x.external_ref===r._ref);r.account_id=a?a.id:null;r.source=a?a.kind:kind;delete r._ref});
+  const rows=PEND.map(r=>{const a=ACCS.find(x=>x.external_ref===r._ref),o={...r,account_id:a?a.id:null,source:a?a.kind:"propio"};delete o._ref;return o});
   const{error}=await db.from("trades").upsert(rows,{onConflict:"user_id,external_id"});
   if(error)return say("Error: "+error.message,"msg-app");
-  say("Listo: "+rows.length+" operaciones subidas. Si ya estaban, se actualizaron sin duplicarse.","msg-app");$("i-file").value="";loadTrades();
+  say("Listo: "+rows.length+" operaciones subidas. Si ya estaban, se actualizaron sin duplicarse.","msg-app");$("i-file").value="";$("i-accs").innerHTML="";PEND=null;loadTrades();
 };
 const KIND={propio:"Capital propio",evaluacion:"Evaluación",fondeada:"Fondeada",backtesting:"Backtesting",bot:"Bot"};
 opts("a-kind",Object.entries(KIND));
@@ -528,6 +577,7 @@ async function loadAccs(){
   const{data,error}=await db.from("accounts").select("*").order("created_at");
   if(error)return say("No se pudieron cargar las cuentas: "+error.message,"msg-app");
   ACCS=data;opts("b-acc",[["","Sin cuenta"],...data.map(a=>[a.id,a.name])]);
+  {const cv=$("r-acc").value;opts("r-acc",[["","Todas las cuentas"],...data.map(a=>[a.id,a.name])]);if(!rInit&&data.length){$("r-acc").value=data[0].id;rInit=true}else $("r-acc").value=cv;renderRes()}
   const ul=$("a-list");ul.innerHTML="";
   data.forEach(a=>{const li=document.createElement("li"),sp=document.createElement("span"),x=document.createElement("button");
     sp.textContent=a.name+" · "+KIND[a.kind]+(a.firm?" · "+a.firm:"");
@@ -541,6 +591,53 @@ $("btn-acc").onclick=async()=>{
   if(error)return say("Error: "+error.message,"msg-app");
   say("Cuenta guardada.","msg-app");["a-name","a-firm","a-ref","a-size","a-dd","a-dll","a-target","a-mind","a-mdays"].forEach(i=>$(i).value="");loadAccs();
 };
+const fm=v=>(v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+let CAL={id:null,y:new Date().getFullYear(),m:new Date().getMonth()},CMODE="pnl",rInit=false;
+const by=a=>{const m={};a.forEach(t=>{const d=t.trading_day||t.traded_at.slice(0,10);(m[d]=m[d]||[]).push(t)});return m};
+function renderRes(){
+  const id=$("r-acc").value,acc=ACCS.find(x=>x.id===id)||null,a=TRADES.filter(t=>!id||t.account_id===id),D=by(a),days=Object.keys(D).sort();
+  const m=calc(a),size=acc&&acc.size?+acc.size:0,dd=acc&&acc.max_drawdown&&size?+acc.max_drawdown:null,tot=a.reduce((x,t)=>x+t.pnl,0);
+  let bal=size,pk=size;
+  const ser=days.map(d=>{bal+=D[d].reduce((x,t)=>x+t.pnl,0);pk=Math.max(pk,bal);return{d,bal,min:dd==null?null:(acc.drawdown_type==="estatico"?size:pk)-dd}});
+  const L=ser[ser.length-1],dll=acc&&acc.daily_loss_limit?+acc.daily_loss_limit:null;
+  const K=[["Balance",size?fm(size+tot):"—"],["Resultado total",fm(tot)],["Balance mínimo",L&&L.min!=null?fm(L.min):"—"],["Margen hasta el mínimo",L&&L.min!=null?fm(L.bal-L.min):"—"],["Días operados",days.length],["Límite diario",dll?fm(dll):"—"],["Win rate",m?m.wr.toFixed(0)+"%":"—"],["Factor de beneficio",m?f2(m.pf):"—"],["R:R promedio",m?f2(m.rr):"—"],["Expectativa",m?fm(m.ex):"—"]];
+  const kp=$("res-kpi");kp.innerHTML="";
+  K.forEach(([k,v])=>{const d=document.createElement("div"),b=document.createElement("b"),s=document.createElement("span");b.textContent=v;s.textContent=k;d.append(b,s);kp.appendChild(d)});
+  const ch=$("res-chart");
+  if(ser.length<2)ch.textContent="Sube operaciones de al menos dos jornadas para ver tu curva.";
+  else{
+    const W=640,H=200,P=30,vs=ser.flatMap(p=>p.min==null?[p.bal]:[p.bal,p.min]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi===lo){hi+=1;lo-=1}
+    const X=i=>P+i*(W-2*P)/(ser.length-1),Y=v=>H-P-(v-lo)/(hi-lo)*(H-2*P);
+    const pl=k=>ser.map((p,i)=>X(i).toFixed(1)+","+Y(p[k]).toFixed(1)).join(" ");
+    ch.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" role="img" aria-label="Curva de balance"><polyline points="'+pl("bal")+'" fill="none" stroke="#F4F4F6" stroke-width="2"/>'+(dd==null?"":'<polyline points="'+pl("min")+'" fill="none" stroke="#FF5A36" stroke-width="1.5" stroke-dasharray="5 4"/>')+'<text x="4" y="14" fill="#8A8A96" font-size="11">'+fm(hi)+'</text><text x="4" y="'+(H-6)+'" fill="#8A8A96" font-size="11">'+fm(lo)+'</text></svg>'+(dd==null?'<small style="color:var(--gray)">Agrega tamaño y drawdown a la cuenta para ver el balance mínimo.</small>':'<small style="color:var(--gray)">Blanco: balance al cierre de cada jornada. Naranja: balance mínimo.</small>');
+  }
+  if(CAL.id!==id){const t=days.length?days[days.length-1]:null;CAL={id,y:t?+t.slice(0,4):new Date().getFullYear(),m:t?+t.slice(5,7)-1:new Date().getMonth()}}
+  $("cal-t").textContent=new Date(CAL.y,CAL.m,1).toLocaleDateString("es-CO",{month:"long",year:"numeric"});
+  $("cm-pnl").className=CMODE==="pnl"?"b sm":"b sec sm";$("cm-plan").className=CMODE==="plan"?"b sm":"b sec sm";
+  const cal=$("cal");cal.innerHTML="";
+  ["L","M","X","J","V","S","D"].forEach(x=>{const h=document.createElement("div");h.className="h";h.textContent=x;cal.appendChild(h)});
+  const first=(new Date(CAL.y,CAL.m,1).getDay()+6)%7,nd=new Date(CAL.y,CAL.m+1,0).getDate();
+  for(let i=0;i<first;i++){const e=document.createElement("div");e.className="h";cal.appendChild(e)}
+  for(let d=1;d<=nd;d++){
+    const k=CAL.y+"-"+String(CAL.m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),T=D[k],c=document.createElement("div"),b=document.createElement("b");
+    b.textContent=d;c.appendChild(b);
+    if(T){
+      const p=T.reduce((x,t)=>x+t.pnl,0),w=T.filter(t=>t.pnl>0).length,sp=document.createElement("span");
+      if(CMODE==="pnl"){c.className=p>=0?"g":"r";sp.textContent=fm(p)+" · "+Math.round(w/T.length*100)+"%"}
+      else{const q=T.map(t=>t.followed_plan).filter(Boolean);c.className=!q.length?"":q.includes("no")?"r":q.every(x=>x==="si")?"g":"u";sp.textContent=!q.length?"sin registro":q.includes("no")?"salió del plan":q.every(x=>x==="si")?"respetó el plan":"en parte"}
+      c.appendChild(sp)}
+    cal.appendChild(c)}
+  const hs=$("res-hist");hs.innerHTML="";
+  days.slice(-8).reverse().forEach(d=>{
+    const T=D[d],p=T.reduce((x,t)=>x+t.pnl,0),r=document.createElement("div");r.className="hr";
+    [new Date(d+"T12:00").toLocaleDateString("es-CO",{weekday:"short",day:"2-digit",month:"short"}),fm(p),T.length+" op.",Math.round(T.filter(t=>t.pnl>0).length/T.length*100)+"% win"].forEach((x,i)=>{const s=document.createElement("span");s.textContent=x;if(i===1)s.style.color=p>=0?"var(--gain)":"var(--loss)";r.appendChild(s)});
+    hs.appendChild(r)});
+  if(!days.length)hs.textContent="Aún no hay operaciones. Súbelas desde la Bitácora.";
+}
+$("r-acc").onchange=renderRes;
+$("cm-pnl").onclick=()=>{CMODE="pnl";renderRes()};$("cm-plan").onclick=()=>{CMODE="plan";renderRes()};
+$("cal-prev").onclick=()=>{CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y--}renderRes()};
+$("cal-next").onclick=()=>{CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++}renderRes()};
 let reg=false;
 const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("tab-reg").classList.toggle("on",r);$("tab-log").classList.toggle("on",!r);$("dlg-t").textContent=r?"Crea tu cuenta gratis":"Bienvenido de nuevo";$("btn-main").textContent=r?"Crear mi cuenta":"Iniciar sesión";$("password").autocomplete=r?"new-password":"current-password";say("")};
 $("tab-reg").onclick=()=>mode(true);$("tab-log").onclick=()=>mode(false);
