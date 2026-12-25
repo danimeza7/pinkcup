@@ -117,6 +117,19 @@ dialog{padding:0;width:min(880px,94vw)}
 #acceso .dg{background:var(--surf);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:920px;margin:0 auto}
 #acceso .page{padding:40px 0 72px}
 #acceso .b{width:100%;margin-top:6px}
+.fil{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 4px}
+.fil div{flex:1;min-width:160px}
+.fil label{margin:0 0 4px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:36px 0 6px}
+.fh h2{font-size:24px}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:12px}
+.fk{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:14px;font-size:13px}
+.fk span{display:block;color:var(--gray);font-size:11px}
+.fc .sz{font:600 24px var(--disp)}
+.src{font-size:12px;color:var(--gray);margin-top:6px}
+.src a{color:var(--muted)}
+#msg-app{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:20;max-width:90vw}
+#msg-app:empty{display:none}
 .reg{display:none}
 #acceso.r .reg{display:block}
 #acceso.r .reg.two{display:grid}
@@ -188,7 +201,7 @@ body.logged .in-only{display:block}
 <section><div class="w"><h2>Todo Pinkcap en una sola cuenta</h2><p>Todo conectado bajo una misma cuenta.</p>
   <div class="grid">
     <a class="card lk" href="#" data-go="academy"><h3>Academy</h3><p>Formación y acompañamiento, desde cero o para evolucionar tu operativa.</p><span class="tag">Próximamente</span></a>
-    <a class="card lk" href="#" data-go="fondeo"><h3>Empresas de fondeo</h3><p>Compara prop firms (empresas de fondeo) según lo que necesitas.</p><span class="tag">Próximamente</span></a>
+    <a class="card lk" href="#" data-go="fondeo"><h3>Empresas de fondeo</h3><p>Compara prop firms (empresas de fondeo) según lo que necesitas.</p><span class="tag ok">Disponible</span></a>
     <a class="card lk" href="#" data-go="tools"><h3>Herramientas</h3><p>Check-in, bitácora y, más adelante, gestor de trading con inteligencia artificial.</p><span class="tag ok">Disponible</span></a>
     <a class="card lk" href="#" data-go="sorteos"><h3>Sorteos y beneficios</h3><p>Premios, tickets y ventajas para quienes forman parte de Pinkcap.</p><span class="tag">Próximamente</span></a>
     <a class="card lk" href="#" data-go="comunidad"><h3>Comunidad</h3><p>Redes, Discord, transmisiones en vivo y contenido audiovisual.</p><span class="tag">Próximamente</span></a>
@@ -235,17 +248,16 @@ body.logged .in-only{display:block}
 </div></main>
 
 <main class="vw" id="fondeo"><div class="w page">
-  <span class="tag">Próximamente</span>
-  <h1 style="margin-top:10px">Empresas de fondeo (prop firms)</h1>
-  <p class="lead">Una prop firm es una empresa de fondeo: te da acceso a una cuenta con su capital si cumples sus reglas. Aquí las compararás según lo que necesitas.</p>
-  <div class="grid">
-    <div class="card"><h3>Pasar rápido</h3><p>Las evaluaciones más ágiles.</p></div>
-    <div class="card"><h3>La más económica</h3><p>Menor costo para empezar.</p></div>
-    <div class="card"><h3>Retiros diarios</h3><p>Firmas con retiros frecuentes.</p></div>
-    <div class="card"><h3>Sin evaluación</h3><p>Cuentas de acceso directo.</p></div>
-    <div class="card"><h3>Reglas y drawdown</h3><p>Límites de pérdida, objetivos y consistencia.</p></div>
+  <h1>Empresas de fondeo (prop firms)</h1>
+  <p class="lead">Una prop firm es una empresa de fondeo: te da acceso a una cuenta con su capital si cumples sus reglas. Compara tamaños, límites y retiros en un solo lugar.</p>
+  <div class="fil">
+    <div><label for="f-firm">Empresa</label><select id="f-firm"></select></div>
+    <div><label for="f-kind">Tipo de cuenta</label><select id="f-kind"><option value="">Todas</option><option value="evaluacion">Con evaluación</option><option value="directa">Sin evaluación</option></select></div>
+    <div><label for="f-size">Tamaño</label><select id="f-size"></select></div>
+    <div><label for="f-pay">Retiros</label><select id="f-pay"><option value="">Todos</option><option value="diario">Diarios</option></select></div>
   </div>
-  <p class="note">Información de terceros, con fecha de verificación y distinguida del contenido patrocinado. Verifica siempre las condiciones en la web oficial de cada firma.</p>
+  <div id="f-list">Cargando...</div>
+  <p class="note">Datos de referencia cargados en diciembre de 2026, tomados de las páginas oficiales de cada empresa. Precios, reglas y disponibilidad cambian: confirma siempre en su web oficial antes de comprar. Pronto: precios y tiempos para ordenar por la más económica y por pase rápido.</p>
 </div></main>
 
 <main class="vw" id="tools"><div class="w page">
@@ -361,9 +373,10 @@ body.logged .in-only{display:block}
   <h2 style="font-size:18px">Nueva cuenta</h2>
   <div class="two"><div><label for="a-name">Nombre</label><input id="a-name" type="text" placeholder="Ej: LucidFlex 25K"></div><div><label for="a-kind">Tipo</label><select id="a-kind"></select></div></div>
   <div class="two"><div><label for="a-firm">Firma (opcional)</label><input id="a-firm" type="text" placeholder="Ej: Lucid Trading"></div><div><label for="a-ref">Número en NinjaTrader</label><input id="a-ref" type="text"></div></div>
-  <div class="two"><div><label for="a-size">Tamaño en $</label><input id="a-size" type="number" min="0" step="any" placeholder="25000"></div><div><label for="a-ddt">Tipo de drawdown</label><select id="a-ddt"><option value="eod">Al cierre del día (EOD)</option><option value="trailing">Trailing</option><option value="estatico">Estático</option></select></div></div>
+  <div class="two"><div><label for="a-size">Tamaño en $</label><input id="a-size" type="number" min="0" step="any" placeholder="25000"></div><div><label for="a-ddt">Tipo de drawdown</label><select id="a-ddt"><option value="eod_trailing">EOD trailing</option><option value="intraday_trailing">Intraday trailing</option><option value="eod">EOD (nivel fijo, se mide al cierre)</option><option value="estatico">Estático</option></select></div></div>
   <div class="two"><div><label for="a-dd">Drawdown máximo en $</label><input id="a-dd" type="number" min="0" step="any"></div><div><label for="a-dll">Pérdida máxima diaria en $</label><input id="a-dll" type="number" min="0" step="any"></div></div>
   <div class="two"><div><label for="a-target">Objetivo de ganancia en $</label><input id="a-target" type="number" min="0" step="any"></div><div><label for="a-mind">Ganancia mínima diaria en $</label><input id="a-mind" type="number" min="0" step="any"></div></div>
+  <label for="a-lock">El trailing se detiene en saldo inicial + (opcional; 0 = en el saldo inicial)</label><input id="a-lock" type="number" step="any">
   <label for="a-mdays">Días mínimos con esa ganancia</label><input id="a-mdays" type="number" min="0" step="1">
   <button class="b" id="btn-acc" type="button">Guardar cuenta</button></div>
   <div class="tp" id="t-rules" style="display:none">
@@ -392,10 +405,10 @@ body.logged .in-only{display:block}
 const db=window.supabase.createClient("https://fyablpajeuujjwpwjbpp.supabase.co","sb_publishable_wYeAU9wQKvsj8SvRh9uPbw_dmwqWrsk");
 const $=id=>document.getElementById(id),dlg=$("acceso");
 let user=null;
-const say=(t,id="msg")=>{$(id).textContent=t};
+const say=(t,id="msg")=>{$(id).textContent=t;if(id==="msg-app"&&t){clearTimeout(say.t);say.t=setTimeout(()=>{$(id).textContent=""},8000)}};
 const open=()=>{say("");view("acceso");$(reg?"username":"email").focus()};
 let cur="home";const VIEWS=["home","academy","fondeo","tools","sorteos","comunidad","acceso","app"];
-const view=v=>{cur=v;VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("act",a.dataset.go===v));window.scrollTo(0,0)};
+const view=v=>{cur=v;VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("act",a.dataset.go===v));if(v==="fondeo")loadFondeo();window.scrollTo(0,0)};
 document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();view(a.dataset.go)}));
 document.querySelectorAll("[data-reg]").forEach(b=>b.onclick=()=>user?view("app"):(mode(true),open()));
 $("btn-enter").onclick=$("btn-end").onclick=()=>user?view("app"):(mode(false),open());
@@ -587,18 +600,19 @@ async function loadAccs(){
 }
 $("btn-acc").onclick=async()=>{
   const name=$("a-name").value.trim();if(!name)return say("Escribe un nombre para la cuenta.","msg-app");
-  const{error}=await db.from("accounts").insert({name,kind:$("a-kind").value,firm:$("a-firm").value.trim()||null,external_ref:$("a-ref").value.trim()||null,size:num("a-size"),drawdown_type:$("a-ddt").value,max_drawdown:num("a-dd"),daily_loss_limit:num("a-dll"),profit_target:num("a-target"),daily_min_profit:num("a-mind"),min_profit_days:num("a-mdays")});
+  const{error}=await db.from("accounts").insert({name,kind:$("a-kind").value,firm:$("a-firm").value.trim()||null,external_ref:$("a-ref").value.trim()||null,size:num("a-size"),drawdown_type:$("a-ddt").value,max_drawdown:num("a-dd"),daily_loss_limit:num("a-dll"),profit_target:num("a-target"),daily_min_profit:num("a-mind"),min_profit_days:num("a-mdays"),trail_lock_offset:num("a-lock")});
   if(error)return say("Error: "+error.message,"msg-app");
-  say("Cuenta guardada.","msg-app");["a-name","a-firm","a-ref","a-size","a-dd","a-dll","a-target","a-mind","a-mdays"].forEach(i=>$(i).value="");loadAccs();
+  say("Cuenta guardada.","msg-app");["a-name","a-firm","a-ref","a-size","a-dd","a-dll","a-target","a-mind","a-mdays","a-lock"].forEach(i=>$(i).value="");loadAccs();
 };
 const fm=v=>(v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 let CAL={id:null,y:new Date().getFullYear(),m:new Date().getMonth()},CMODE="pnl",rInit=false;
 const by=a=>{const m={};a.forEach(t=>{const d=t.trading_day||t.traded_at.slice(0,10);(m[d]=m[d]||[]).push(t)});return m};
+const mn=(acc,size,pk,dd)=>{const T=acc.drawdown_type,tr=T==="eod_trailing"||T==="intraday_trailing";let v=(tr?pk:size)-dd;if(tr&&acc.trail_lock_offset!=null)v=Math.min(v,size+ +acc.trail_lock_offset);return v};
 function renderRes(){
   const id=$("r-acc").value,acc=ACCS.find(x=>x.id===id)||null,a=TRADES.filter(t=>!id||t.account_id===id),D=by(a),days=Object.keys(D).sort();
   const m=calc(a),size=acc&&acc.size?+acc.size:0,dd=acc&&acc.max_drawdown&&size?+acc.max_drawdown:null,tot=a.reduce((x,t)=>x+t.pnl,0);
   let bal=size,pk=size;
-  const ser=days.map(d=>{bal+=D[d].reduce((x,t)=>x+t.pnl,0);pk=Math.max(pk,bal);return{d,bal,min:dd==null?null:(acc.drawdown_type==="estatico"?size:pk)-dd}});
+  const ser=days.map(d=>{bal+=D[d].reduce((x,t)=>x+t.pnl,0);pk=Math.max(pk,bal);return{d,bal,min:dd==null?null:mn(acc,size,pk,dd)}});
   const L=ser[ser.length-1],dll=acc&&acc.daily_loss_limit?+acc.daily_loss_limit:null;
   const K=[["Balance",size?fm(size+tot):"—"],["Resultado total",fm(tot)],["Balance mínimo",L&&L.min!=null?fm(L.min):"—"],["Margen hasta el mínimo",L&&L.min!=null?fm(L.bal-L.min):"—"],["Días operados",days.length],["Límite diario",dll?fm(dll):"—"],["Win rate",m?m.wr.toFixed(0)+"%":"—"],["Factor de beneficio",m?f2(m.pf):"—"],["R:R promedio",m?f2(m.rr):"—"],["Expectativa",m?fm(m.ex):"—"]];
   const kp=$("res-kpi");kp.innerHTML="";
@@ -609,7 +623,7 @@ function renderRes(){
     const W=640,H=200,P=30,vs=ser.flatMap(p=>p.min==null?[p.bal]:[p.bal,p.min]);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi===lo){hi+=1;lo-=1}
     const X=i=>P+i*(W-2*P)/(ser.length-1),Y=v=>H-P-(v-lo)/(hi-lo)*(H-2*P);
     const pl=k=>ser.map((p,i)=>X(i).toFixed(1)+","+Y(p[k]).toFixed(1)).join(" ");
-    ch.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" role="img" aria-label="Curva de balance"><polyline points="'+pl("bal")+'" fill="none" stroke="#F4F4F6" stroke-width="2"/>'+(dd==null?"":'<polyline points="'+pl("min")+'" fill="none" stroke="#FF5A36" stroke-width="1.5" stroke-dasharray="5 4"/>')+'<text x="4" y="14" fill="#8A8A96" font-size="11">'+fm(hi)+'</text><text x="4" y="'+(H-6)+'" fill="#8A8A96" font-size="11">'+fm(lo)+'</text></svg>'+(dd==null?'<small style="color:var(--gray)">Agrega tamaño y drawdown a la cuenta para ver el balance mínimo.</small>':'<small style="color:var(--gray)">Blanco: balance al cierre de cada jornada. Naranja: balance mínimo.</small>');
+    ch.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%" role="img" aria-label="Curva de balance"><polyline points="'+pl("bal")+'" fill="none" stroke="#F4F4F6" stroke-width="2"/>'+(dd==null?"":'<polyline points="'+pl("min")+'" fill="none" stroke="#FF5A36" stroke-width="1.5" stroke-dasharray="5 4"/>')+'<text x="4" y="14" fill="#8A8A96" font-size="11">'+fm(hi)+'</text><text x="4" y="'+(H-6)+'" fill="#8A8A96" font-size="11">'+fm(lo)+'</text></svg>'+(dd==null?'<small style="color:var(--gray)">Agrega tamaño y drawdown a la cuenta para ver el balance mínimo.</small>':'<small style="color:var(--gray)">Blanco: balance al cierre de cada jornada. Naranja: balance mínimo (el intraday trailing se aproxima con las operaciones cerradas).</small>');
   }
   if(CAL.id!==id){const t=days.length?days[days.length-1]:null;CAL={id,y:t?+t.slice(0,4):new Date().getFullYear(),m:t?+t.slice(5,7)-1:new Date().getMonth()}}
   $("cal-t").textContent=new Date(CAL.y,CAL.m,1).toLocaleDateString("es-CO",{month:"long",year:"numeric"});
@@ -638,6 +652,46 @@ $("r-acc").onchange=renderRes;
 $("cm-pnl").onclick=()=>{CMODE="pnl";renderRes()};$("cm-plan").onclick=()=>{CMODE="plan";renderRes()};
 $("cal-prev").onclick=()=>{CAL.m--;if(CAL.m<0){CAL.m=11;CAL.y--}renderRes()};
 $("cal-next").onclick=()=>{CAL.m++;if(CAL.m>11){CAL.m=0;CAL.y++}renderRes()};
+let FDATA=null;
+const f0=v=>v==null?"—":"$"+Number(v).toLocaleString("en-US",{maximumFractionDigits:0});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const okUrl=u=>/^https?:\/\//i.test(u||"");
+async function loadFondeo(){
+  if(!FDATA){
+    const[f,a]=await Promise.all([db.from("prop_firms").select("*").order("sort"),db.from("prop_accounts").select("*").order("sort")]);
+    if(f.error||a.error){$("f-list").textContent="No se pudo cargar la información. Inténtalo de nuevo en unos minutos.";return}
+    FDATA={firms:f.data,acc:a.data};
+    opts("f-firm",[["","Todas"],...f.data.map(x=>[x.slug,x.name])]);
+    opts("f-size",[["","Todos"],...[...new Set(a.data.map(x=>+x.size))].sort((x,y)=>x-y).map(x=>[String(x),f0(x)])]);
+  }
+  renderFondeo();
+}
+function renderFondeo(){
+  if(!FDATA)return;
+  const fi=$("f-firm").value,ki=$("f-kind").value,sz=$("f-size").value,py=$("f-pay").value,box=$("f-list");box.innerHTML="";let n=0;
+  FDATA.firms.filter(f=>!fi||f.slug===fi).forEach(f=>{
+    const L=FDATA.acc.filter(a=>a.firm_slug===f.slug&&(!ki||a.kind===ki)&&(!sz||String(+a.size)===sz)&&(!py||/diari/i.test(a.payout||"")));
+    if(!L.length)return;n+=L.length;
+    const h=el("div","fh"),t=el("h2",null,f.name),url=f.link_url||f.site_url;h.appendChild(t);
+    if(okUrl(url)){const a=el("a","b sm",f.link_kind==="oficial"?"Ir a "+f.name:f.link_kind==="referido"?"Ir a "+f.name+" (enlace de referido)":"Ir a "+f.name+" con el código "+(f.code||"Pinkcap"));a.href=url;a.target="_blank";a.rel="noopener noreferrer"+(f.link_kind==="oficial"?"":" sponsored");h.appendChild(a)}
+    box.appendChild(h);
+    if(f.link_kind!=="oficial")box.appendChild(el("p","src","Pinkcap puede recibir una comisión si compras con este enlace. No influye en los datos ni en el orden de la comparación."));
+    const g=el("div","fg");
+    L.forEach(a=>{
+      const c=el("div","card fc");
+      c.appendChild(el("span","tag"+(a.kind==="directa"?" ok":""),a.kind==="directa"?"Sin evaluación":"Con evaluación"));
+      c.appendChild(el("h3",null,a.model));
+      c.appendChild(el("div","sz",f0(a.size)));
+      const k=el("div","fk");
+      [["Objetivo",a.profit_target?f0(a.profit_target):"Sin objetivo"],["Pérdida máxima",f0(a.max_loss)],["Drawdown",a.drawdown_type],["Límite diario",a.daily_loss],["Consistencia",a.consistency],["Reparto",a.split],["Retiros",a.payout],["Contratos",a.contracts]].forEach(([x,y])=>{const d=el("div");d.append(el("span",null,x),document.createTextNode(y||"—"));k.appendChild(d)});
+      c.appendChild(k);if(a.notes)c.appendChild(el("p","src",a.notes));g.appendChild(c)});
+    box.appendChild(g);
+    const S=Array.isArray(f.sources)?f.sources.filter(x=>okUrl(x.u)):[];
+    if(S.length){const p=el("p","src","Fuentes: ");S.forEach((x,i)=>{const a=el("a",null,x.t);a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);if(i<S.length-1)p.appendChild(document.createTextNode(" · "))});box.appendChild(p)}
+  });
+  if(!n)box.textContent="No hay cuentas con esos filtros.";
+}
+["f-firm","f-kind","f-size","f-pay"].forEach(i=>$(i).onchange=renderFondeo);
 let reg=false;
 const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("tab-reg").classList.toggle("on",r);$("tab-log").classList.toggle("on",!r);$("dlg-t").textContent=r?"Crea tu cuenta gratis":"Bienvenido de nuevo";$("btn-main").textContent=r?"Crear mi cuenta":"Iniciar sesión";$("password").autocomplete=r?"new-password":"current-password";say("")};
 $("tab-reg").onclick=()=>mode(true);$("tab-log").onclick=()=>mode(false);
