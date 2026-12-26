@@ -255,9 +255,10 @@ body.logged .in-only{display:block}
     <div><label for="f-kind">Tipo de cuenta</label><select id="f-kind"><option value="">Todas</option><option value="evaluacion">Con evaluación</option><option value="directa">Sin evaluación</option></select></div>
     <div><label for="f-size">Tamaño</label><select id="f-size"></select></div>
     <div><label for="f-pay">Retiros</label><select id="f-pay"><option value="">Todos</option><option value="diario">Diarios</option></select></div>
+    <div><label for="f-sort">Ordenar por</label><select id="f-sort"><option value="">Empresa</option><option value="precio">La más económica (primer pago)</option><option value="rapido">Pase más rápido</option></select></div>
   </div>
   <div id="f-list">Cargando...</div>
-  <p class="note">Datos de referencia cargados en diciembre de 2026, tomados de las páginas oficiales de cada empresa. Precios, reglas y disponibilidad cambian: confirma siempre en su web oficial antes de comprar. Pronto: precios y tiempos para ordenar por la más económica y por pase rápido.</p>
+  <p class="note">Datos tomados de las páginas oficiales de FundedNext y Topstep el 25 de diciembre de 2026. Precios, ofertas y reglas cambian con frecuencia: confirma siempre en la web oficial antes de comprar. FundedNext cobra un pago único; el Trading Combine de Topstep es una suscripción mensual que se renueva hasta aprobar o cancelar, por eso el primer pago no es comparable entre empresas a igual tamaño de cuenta: filtra por tamaño. Revisa también que tu país esté permitido.</p>
 </div></main>
 
 <main class="vw" id="tools"><div class="w page">
@@ -666,32 +667,56 @@ async function loadFondeo(){
   }
   renderFondeo();
 }
+const pr=v=>"$"+(Number.isInteger(+v)?(+v).toLocaleString("en-US"):(+v).toFixed(2));
+function fcard(a,f,withFirm){
+  const c=el("div","card fc"),top=el("div","row");top.style.flexWrap="wrap";
+  top.appendChild(el("span","tag"+(a.kind==="directa"?" ok":""),a.kind==="directa"?"Sin evaluación":"Con evaluación"));
+  if(withFirm)top.appendChild(el("span","tag",f.name));
+  c.appendChild(top);c.appendChild(el("h3",null,a.model));c.appendChild(el("div","sz",f0(a.size)));
+  const price=a.price==null?"—":(a.price_promo!=null?pr(a.price_promo)+" (lista "+pr(a.price)+")":pr(a.price))+(a.price_unit==="mensual"?" al mes":" · pago único");
+  const act=a.activation_fee==null?"—":+a.activation_fee>0?pr(a.activation_fee)+" al activar":"Sin activación";
+  const days=a.kind==="directa"?"No aplica":a.min_days==null?"—":a.min_days+(a.min_days===1?" día":" días");
+  const k=el("div","fk");
+  [["Precio",price],["Activación",act],["Aprobación mínima",days],["Reinicio",a.reset_fee==null?"—":pr(a.reset_fee)],["Objetivo",a.profit_target?f0(a.profit_target):"Sin objetivo"],["Pérdida máxima",f0(a.max_loss)],["Drawdown",a.drawdown_type],["Límite diario",a.daily_loss],["Consistencia",a.consistency],["Reparto",a.split],["Retiros",a.payout],["Contratos",a.contracts]].forEach(([x,y])=>{const d=el("div");d.append(el("span",null,x),document.createTextNode(y||"—"));k.appendChild(d)});
+  c.appendChild(k);if(a.notes)c.appendChild(el("p","src",a.notes));return c;
+}
+function fhead(f){
+  const h=el("div","fh"),url=f.link_url||f.site_url;h.appendChild(el("h2",null,f.name));
+  if(okUrl(url)){const a=el("a","b sm",f.link_kind==="oficial"?"Ir a "+f.name:f.link_kind==="referido"?"Ir a "+f.name+" (enlace de referido)":"Ir a "+f.name+" con el código "+(f.code||"Pinkcap"));a.href=url;a.target="_blank";a.rel="noopener noreferrer"+(f.link_kind==="oficial"?"":" sponsored");h.appendChild(a)}
+  return h;
+}
+function fextra(f,box){
+  if(f.link_kind!=="oficial")box.appendChild(el("p","src","Pinkcap puede recibir una comisión si compras con este enlace. No influye en los datos ni en el orden de la comparación."));
+}
+function fsrc(f,box){
+  const S=Array.isArray(f.sources)?f.sources.filter(x=>okUrl(x.u)):[];
+  if(!S.length&&!f.verified_on)return;
+  const p=el("p","src",(f.verified_on?"Verificado el "+new Date(f.verified_on+"T12:00").toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})+". ":"")+(S.length?"Fuentes: ":""));
+  S.forEach((x,i)=>{const a=el("a",null,x.t);a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);if(i<S.length-1)p.appendChild(document.createTextNode(" · "))});box.appendChild(p);
+}
 function renderFondeo(){
   if(!FDATA)return;
-  const fi=$("f-firm").value,ki=$("f-kind").value,sz=$("f-size").value,py=$("f-pay").value,box=$("f-list");box.innerHTML="";let n=0;
-  FDATA.firms.filter(f=>!fi||f.slug===fi).forEach(f=>{
-    const L=FDATA.acc.filter(a=>a.firm_slug===f.slug&&(!ki||a.kind===ki)&&(!sz||String(+a.size)===sz)&&(!py||/diari/i.test(a.payout||"")));
-    if(!L.length)return;n+=L.length;
-    const h=el("div","fh"),t=el("h2",null,f.name),url=f.link_url||f.site_url;h.appendChild(t);
-    if(okUrl(url)){const a=el("a","b sm",f.link_kind==="oficial"?"Ir a "+f.name:f.link_kind==="referido"?"Ir a "+f.name+" (enlace de referido)":"Ir a "+f.name+" con el código "+(f.code||"Pinkcap"));a.href=url;a.target="_blank";a.rel="noopener noreferrer"+(f.link_kind==="oficial"?"":" sponsored");h.appendChild(a)}
-    box.appendChild(h);
-    if(f.link_kind!=="oficial")box.appendChild(el("p","src","Pinkcap puede recibir una comisión si compras con este enlace. No influye en los datos ni en el orden de la comparación."));
-    const g=el("div","fg");
-    L.forEach(a=>{
-      const c=el("div","card fc");
-      c.appendChild(el("span","tag"+(a.kind==="directa"?" ok":""),a.kind==="directa"?"Sin evaluación":"Con evaluación"));
-      c.appendChild(el("h3",null,a.model));
-      c.appendChild(el("div","sz",f0(a.size)));
-      const k=el("div","fk");
-      [["Objetivo",a.profit_target?f0(a.profit_target):"Sin objetivo"],["Pérdida máxima",f0(a.max_loss)],["Drawdown",a.drawdown_type],["Límite diario",a.daily_loss],["Consistencia",a.consistency],["Reparto",a.split],["Retiros",a.payout],["Contratos",a.contracts]].forEach(([x,y])=>{const d=el("div");d.append(el("span",null,x),document.createTextNode(y||"—"));k.appendChild(d)});
-      c.appendChild(k);if(a.notes)c.appendChild(el("p","src",a.notes));g.appendChild(c)});
-    box.appendChild(g);
-    const S=Array.isArray(f.sources)?f.sources.filter(x=>okUrl(x.u)):[];
-    if(S.length){const p=el("p","src","Fuentes: ");S.forEach((x,i)=>{const a=el("a",null,x.t);a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";p.appendChild(a);if(i<S.length-1)p.appendChild(document.createTextNode(" · "))});box.appendChild(p)}
+  const fi=$("f-firm").value,ki=$("f-kind").value,sz=$("f-size").value,py=$("f-pay").value,so=$("f-sort").value,box=$("f-list");box.innerHTML="";
+  const ok=a=>(!ki||a.kind===ki)&&(!sz||String(+a.size)===sz)&&(!py||/diari/i.test(a.payout||""));
+  const firms=FDATA.firms.filter(f=>!fi||f.slug===fi);
+  if(so){
+    const price=a=>a.price_promo!=null?+a.price_promo:a.price!=null?+a.price:1e9,days=a=>a.kind==="directa"||a.min_days==null?1e3:+a.min_days;
+    const rows=FDATA.acc.filter(a=>ok(a)&&firms.some(f=>f.slug===a.firm_slug)).sort((x,y)=>so==="precio"?price(x)-price(y):days(x)-days(y)||price(x)-price(y));
+    if(!rows.length){box.textContent="No hay cuentas con esos filtros.";return}
+    box.appendChild(el("h2",null,so==="precio"?"De la más económica a la más cara (primer pago)":"De la aprobación más rápida a la más lenta"));
+    const hb=el("div","row");hb.style.cssText="flex-wrap:wrap;margin:12px 0";firms.forEach(f=>{const url=f.link_url||f.site_url;if(okUrl(url)){const a=el("a","b sm sec","Ir a "+f.name+(f.link_kind==="oficial"?"":" (referido)"));a.href=url;a.target="_blank";a.rel="noopener noreferrer"+(f.link_kind==="oficial"?"":" sponsored");hb.appendChild(a)}});box.appendChild(hb);
+    const g=el("div","fg");rows.forEach(a=>g.appendChild(fcard(a,FDATA.firms.find(f=>f.slug===a.firm_slug),true)));box.appendChild(g);
+    firms.forEach(f=>{fextra(f,box);fsrc(f,box)});return;
+  }
+  let n=0;
+  firms.forEach(f=>{
+    const L=FDATA.acc.filter(a=>a.firm_slug===f.slug&&ok(a));if(!L.length)return;n+=L.length;
+    box.appendChild(fhead(f));fextra(f,box);
+    const g=el("div","fg");L.forEach(a=>g.appendChild(fcard(a,f,false)));box.appendChild(g);fsrc(f,box);
   });
   if(!n)box.textContent="No hay cuentas con esos filtros.";
 }
-["f-firm","f-kind","f-size","f-pay"].forEach(i=>$(i).onchange=renderFondeo);
+["f-firm","f-kind","f-size","f-pay","f-sort"].forEach(i=>$(i).onchange=renderFondeo);
 let reg=false;
 const mode=r=>{reg=r;dlg.classList.toggle("r",r);$("tab-reg").classList.toggle("on",r);$("tab-log").classList.toggle("on",!r);$("dlg-t").textContent=r?"Crea tu cuenta gratis":"Bienvenido de nuevo";$("btn-main").textContent=r?"Crear mi cuenta":"Iniciar sesión";$("password").autocomplete=r?"new-password":"current-password";say("")};
 $("tab-reg").onclick=()=>mode(true);$("tab-log").onclick=()=>mode(false);
